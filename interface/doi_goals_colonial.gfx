@@ -1,0 +1,34 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_focus_POL_the_overseas_commonwealth
+		texturefile = "gfx/interface/goals/GFX_focus_POL_the_overseas_commonwealth.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_review_colonial_administration
+		texturefile = "gfx/interface/goals/GFX_focus_POL_review_colonial_administration.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_develop_kenyan_infrastructure
+		texturefile = "gfx/interface/goals/GFX_focus_POL_develop_kenyan_infrastructure.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_the_lomwe_corridor
+		texturefile = "gfx/interface/goals/GFX_focus_POL_the_lomwe_corridor.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_madagascar_naval_station
+		texturefile = "gfx/interface/goals/GFX_focus_POL_madagascar_naval_station.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_imperial_air_routes
+		texturefile = "gfx/interface/goals/GFX_focus_POL_imperial_air_routes.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_guard_the_cape_route
+		texturefile = "gfx/interface/goals/GFX_focus_POL_guard_the_cape_route.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_commonwealth_dominions
+		texturefile = "gfx/interface/goals/GFX_focus_POL_commonwealth_dominions.dds"
+	}
+}

@@ -384,11 +384,11 @@ if = {
 	}
 	set_autonomy = {
 		target = LIB
-		autonomous_state = autonomy_puppet
+		autonomy_state = autonomy_puppet
 	}
-	else = {
-		puppet = LIB
-	}
+}
+else = {
+	puppet = LIB
 }
 
 
