@@ -3466,8 +3466,189 @@ focus_tree = {
 		}
 	}
 	##############################
-	##### DIPLOMATIC SECTION #####
+	#### OVERSEAS COMMONWEALTH ###
 	##############################
+	focus = {
+		id = POL_the_overseas_commonwealth
+		icon = GFX_focus_POL_the_overseas_commonwealth
+		x = 90
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			OR = {
+				owns_state = 547
+				owns_state = 543
+				LIB = { is_subject_of = ROOT }
+			}
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = POL_overseas_commonwealth_reviewed
+		}
+	}
+
+	focus = {
+		id = POL_review_colonial_administration
+		icon = GFX_focus_POL_review_colonial_administration
+		prerequisite = { focus = POL_the_overseas_commonwealth }
+		x = 0
+		y = 1
+		relative_position_id = POL_the_overseas_commonwealth
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.025
+			if = {
+				limit = { LIB = { is_subject_of = ROOT owns_state = 298 } }
+				LIB = {
+					298 = {
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = POL_develop_kenyan_infrastructure
+		icon = GFX_focus_POL_develop_kenyan_infrastructure
+		prerequisite = { focus = POL_review_colonial_administration }
+		x = -2
+		y = 1
+		relative_position_id = POL_review_colonial_administration
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = { limit = { owns_state = 547 } 547 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 903 } 903 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 904 } 904 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = POL_the_lomwe_corridor
+		icon = GFX_focus_POL_the_lomwe_corridor
+		prerequisite = { focus = POL_develop_kenyan_infrastructure }
+		x = 0
+		y = 1
+		relative_position_id = POL_develop_kenyan_infrastructure
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 543 } 543 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			add_navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_madagascar_naval_station
+		icon = GFX_focus_POL_madagascar_naval_station
+		prerequisite = { focus = POL_review_colonial_administration }
+		x = 2
+		y = 1
+		relative_position_id = POL_review_colonial_administration
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_BONUS }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 543 }
+				543 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					add_building_construction = { type = naval_base level = 2 province = 5222 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = POL_imperial_air_routes
+		icon = GFX_focus_POL_imperial_air_routes
+		prerequisite = { focus = POL_madagascar_naval_station }
+		x = 0
+		y = 1
+		relative_position_id = POL_madagascar_naval_station
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_BONUS }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = { limit = { owns_state = 547 } 547 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
+			if = { limit = { owns_state = 543 } 543 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
+			add_air_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_guard_the_cape_route
+		icon = GFX_focus_POL_guard_the_cape_route
+		prerequisite = { focus = POL_the_lomwe_corridor }
+		prerequisite = { focus = POL_madagascar_naval_station }
+		x = 2
+		y = 1
+		relative_position_id = POL_the_lomwe_corridor
+		cost = 10
+		search_filters = { FOCUS_FILTER_NAVY_BONUS }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_navy_experience = 25
+			add_doctrine_cost_reduction = { name = POL_guard_the_cape_route cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = naval_base level = 1 province = 5210 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = POL_commonwealth_dominions
+		icon = GFX_focus_POL_commonwealth_dominions
+		prerequisite = { focus = POL_guard_the_cape_route }
+		prerequisite = { focus = POL_imperial_air_routes }
+		x = 0
+		y = 1
+		relative_position_id = POL_guard_the_cape_route
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = { owns_state = 547 has_full_control_of_state = 547 NOT = { exists = KEN } }
+				release = KEN
+				if = {
+					limit = { has_dlc = "Together for Victory" }
+					set_autonomy = { target = KEN autonomy_state = autonomy_dominion }
+				}
+				else = { puppet = KEN }
+			}
+			else_if = {
+				limit = { KEN = { is_subject_of = ROOT } has_dlc = "Together for Victory" }
+				set_autonomy = { target = KEN autonomy_state = autonomy_dominion }
+			}
+			if = {
+				limit = { owns_state = 543 has_full_control_of_state = 543 NOT = { exists = MAD } }
+				release = MAD
+				if = {
+					limit = { has_dlc = "Together for Victory" }
+					set_autonomy = { target = MAD autonomy_state = autonomy_dominion }
+				}
+				else = { puppet = MAD }
+			}
+			else_if = {
+				limit = { MAD = { is_subject_of = ROOT } has_dlc = "Together for Victory" }
+				set_autonomy = { target = MAD autonomy_state = autonomy_dominion }
+			}
+			set_country_flag = POL_overseas_dominions_established
+		}
+	}
+
 	
 	focus = {
 		id = POL_reform_of_the_diplomacy
@@ -3488,6 +3669,9 @@ focus_tree = {
 			#PP +150
 		}
 	}
+	##############################
+	##### DIPLOMATIC SECTION #####
+	##############################
 	
 	focus = {
 		id = POL_stay_in_the_entente
