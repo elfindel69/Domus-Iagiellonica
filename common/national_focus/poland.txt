@@ -3300,7 +3300,7 @@ focus_tree = {
 				name = POL_a_cruiser_navy
 				bonus = 1.0
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 			#1x50% research bonus to Light Cruisers
 		}
@@ -3418,7 +3418,7 @@ focus_tree = {
 					name = POL_strike_force
 					bonus = 1.0
 					uses = 2
-					category = cl_tech
+					category = ca_tech
 				}
 				add_tech_bonus = {
 					name = POL_strike_force
@@ -3432,7 +3432,7 @@ focus_tree = {
 					name = POL_strike_force
 					bonus = 1.0
 					uses = 2
-					category = cl_tech
+					category = ca_tech
 				}
 			}
 			#1x50% research bonus to Light Cruisers & 1x50% bonus to Heavy Cruisers
@@ -3544,7 +3544,7 @@ focus_tree = {
 		completion_reward = {
 			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
 			if = { limit = { owns_state = 543 } 543 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
-			add_navy_experience = 10
+			navy_experience = 10
 		}
 	}
 
@@ -3584,7 +3584,7 @@ focus_tree = {
 			if = { limit = { owns_state = 547 } 547 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
 			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
 			if = { limit = { owns_state = 543 } 543 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
-			add_air_experience = 10
+			air_experience = 10
 		}
 	}
 
@@ -3600,7 +3600,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_BONUS }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			add_navy_experience = 25
+			navy_experience = 25
 			add_doctrine_cost_reduction = { name = POL_guard_the_cape_route cost_reduction = 0.5 uses = 1 category = naval_doctrine }
 			if = { limit = { owns_state = 905 } 905 = { add_building_construction = { type = naval_base level = 1 province = 5210 instant_build = yes } } }
 		}
@@ -3620,7 +3620,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 75
 			if = {
-				limit = { owns_state = 547 has_full_control_of_state = 547 NOT = { exists = KEN } }
+				limit = { owns_state = 547 has_full_control_of_state = 547 NOT = { country_exists = KEN } }
 				release = KEN
 				if = {
 					limit = { has_dlc = "Together for Victory" }
@@ -3633,7 +3633,7 @@ focus_tree = {
 				set_autonomy = { target = KEN autonomy_state = autonomy_dominion }
 			}
 			if = {
-				limit = { owns_state = 543 has_full_control_of_state = 543 NOT = { exists = MAD } }
+				limit = { owns_state = 543 has_full_control_of_state = 543 NOT = { country_exists = MAD } }
 				release = MAD
 				if = {
 					limit = { has_dlc = "Together for Victory" }
