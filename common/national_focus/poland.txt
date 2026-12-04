@@ -2169,15 +2169,10 @@ focus_tree = {
 	focus = {
 		id = POL_invest_in_research_focus
 		icon = GFX_focus_research2
-		
 		x = 42
 		y = 0
 		cost = 5
-		
-		available = {
-			
-		}
-		
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = POL_invest_in_research_idea
 		}
@@ -2195,28 +2190,104 @@ focus_tree = {
 		cost = 7
 		
 		available = {
-			
 			num_of_owned_factories > 75
-			
 		}
-		
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_research_slot = 1
-			add_ideas = POL_focus_on_specialized_research
+		}
+	}
+
+	focus = {
+		id = POL_the_cipher_bureau
+		icon = GFX_focus_POL_the_cipher_bureau
+		prerequisite = { focus = POL_invest_in_research_focus }
+		x = -6
+		y = 1
+		relative_position_id = POL_invest_in_research_focus
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = POL_cipher_bureau_bonus bonus = 0.5 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = POL_the_cyclometer
+		icon = GFX_focus_POL_the_cyclometer
+		prerequisite = { focus = POL_the_cipher_bureau }
+		x = -1
+		y = 1
+		relative_position_id = POL_the_cipher_bureau
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_dlc = "La Resistance" } }
+				add_tech_bonus = { name = POL_the_cyclometer bonus = 1.0 uses = 1 category = encryption_tech category = decryption_tech }
+			}
+			else = {
+				hidden_effect = { set_technology = { lar_decryption_bonus_tech = 1 } }
+				custom_effect_tooltip = lar_decryption_bonus_tt
+			}
+		}
+	}
+
+	focus = {
+		id = POL_the_bombe
+		icon = GFX_focus_POL_the_bombe
+		prerequisite = { focus = POL_the_cipher_bureau }
+		x = 1
+		y = 1
+		relative_position_id = POL_the_cipher_bureau
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = POL_the_bombe bonus = 1.0 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = POL_warsaw_polytechnic
+		icon = GFX_focus_POL_warsaw_polytechnic
+		prerequisite = { focus = POL_invest_in_research_focus }
+		x = -2
+		y = 1
+		relative_position_id = POL_invest_in_research_focus
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = POL_warsaw_polytechnic_bonus bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = POL_institute_for_advanced_research
+		icon = GFX_focus_POL_institute_for_advanced_research
+		prerequisite = { focus = POL_invest_in_research_focus }
+		x = 4
+		y = 1
+		relative_position_id = POL_invest_in_research_focus
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = POL_advanced_institute_bonus bonus = 0.75 uses = 2 category = rocketry category = jet_technology category = nuclear }
 		}
 	}
 
 	focus = {
 		id = POL_research_radars_focus
 		icon = GFX_goal_generic_radar
-		prerequisite = { focus = POL_add_research_slot_focus }
+		prerequisite = { focus = POL_warsaw_polytechnic }
 		available = {
 			date > 1938.1.1
 		}
 
-		x = -3
+		x = 1
 		y = 1
-		relative_position_id = POL_add_research_slot_focus
+		relative_position_id = POL_warsaw_polytechnic
 		cost = 10
 
 		ai_will_do = {
@@ -2233,9 +2304,7 @@ focus_tree = {
 				category = radar_tech
 				category = electronics
 			}
-			sp:sp_air_radar = {
-				add_project_progress_ratio = 0.2
-			} 
+			sp:sp_air_radar = { add_project_progress_ratio = 0.2 }
 		}	
 	}
 
@@ -2302,16 +2371,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = POL_special_projects
-		icon = GFX_focus_generic_cryptologic_bomb
-		prerequisite = { focus = POL_add_research_slot_focus }
+		id = POL_electronics_research
+		icon = GFX_focus_POL_electronics_research
+		prerequisite = { focus = POL_warsaw_polytechnic }
 		x = -1
 		y = 1
-		relative_position_id = POL_add_research_slot_focus
+		relative_position_id = POL_warsaw_polytechnic
 		cost = 7
-		available = {
-			date > 1938.1.1
-		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = {
 				name = POL_special_research_bonus
@@ -2326,7 +2393,8 @@ focus_tree = {
 	focus = {
 		id = POL_advanced_cryptography
 		icon = GFX_focus_generic_radio_communication
-		prerequisite = { focus = POL_special_projects }
+		prerequisite = { focus = POL_the_cyclometer }
+		prerequisite = { focus = POL_the_bombe }
 		available = {
 			OR = {
 				has_war = yes
@@ -2334,10 +2402,11 @@ focus_tree = {
 			}
 			
 		}
-		x = 0
+		x = -1
 		y = 1
-		relative_position_id = POL_special_projects
+		relative_position_id = POL_the_bombe
 		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
 	
 		completion_reward = {
 			add_ideas = POL_advanced_cryptography_idea
@@ -2347,10 +2416,10 @@ focus_tree = {
 	focus = {
 		id = POL_rocket_research
 		icon = GFX_focus_rocketry
-		prerequisite = { focus = POL_add_research_slot_focus }
-		x = 1
+		prerequisite = { focus = POL_institute_for_advanced_research }
+		x = -2
 		y = 1
-		relative_position_id = POL_add_research_slot_focus
+		relative_position_id = POL_institute_for_advanced_research
 		cost = 7
 		available = {
 			OR = {
@@ -2366,9 +2435,7 @@ focus_tree = {
 				category = rocketry
 				category = jet_technology
 			}
-			sp:sp_rockets_flying_bomb = {
-				add_project_progress_ratio = 0.2
-			}
+			sp:sp_rockets_flying_bomb = { add_project_progress_ratio = 0.2 }
 		}
 	}
 
@@ -2393,20 +2460,38 @@ focus_tree = {
 				uses = 2
 				category = jet_technology
 			}
-			sp:sp_air_supersonic_jet = {
-				add_project_progress_ratio = 0.2
+			if = {
+				limit = { has_dlc = "Gotterdammerung" }
+				sp:sp_air_supersonic_jet = { add_project_progress_ratio = 0.2 }
 			}
+		}
+	}
+
+	focus = {
+		id = POL_wunderwaffen_programme
+		icon = GFX_focus_POL_wunderwaffen_programme
+		prerequisite = { focus = POL_institute_for_advanced_research }
+		x = 0
+		y = 1
+		relative_position_id = POL_institute_for_advanced_research
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = POL_focus_on_specialized_research
+			add_breakthrough_progress = { specialization = specialization_air value = 0.25 }
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.25 }
 		}
 	}
 
 	focus = {
 		id = POL_nuclear_research
 		icon = GFX_focus_generic_nuclear_development
-		prerequisite = { focus = POL_add_research_slot_focus }
-		x = 3
+		prerequisite = { focus = POL_institute_for_advanced_research }
+		x = 2
 		y = 1
-		relative_position_id = POL_add_research_slot_focus
+		relative_position_id = POL_institute_for_advanced_research
 		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		available = {
 			OR = {
 				has_tech = atomic_research
@@ -2414,18 +2499,8 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			
-				add_tech_bonus = {
-					name = nuclear_research
-					bonus = 1
-					uses = 1
-					technology = atomic_research	
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.5
-				}
-			
+			add_tech_bonus = { name = nuclear_research bonus = 1.0 uses = 2 category = nuclear }
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.5 }
 		}
 	}
 
@@ -2437,16 +2512,12 @@ focus_tree = {
 		y = 1
 		relative_position_id = POL_nuclear_research
 		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		available = {
-			OR = {
-				is_special_project_completed = sp:sp_nuclear_reactor
-				date > 1943.1.1
-			}
+			is_special_project_completed = sp:sp_nuclear_reactor
 		}
 		completion_reward = {
-			sp:sp_nuclear_bomb = {
-				add_project_progress_ratio = 0.25
-			}
+			sp:sp_nuclear_bomb = { add_project_progress_ratio = 0.25 }
 			add_tech_bonus = {
 				name = POL_atomic_weapons_bonus
 				bonus = 1.5
@@ -4815,142 +4886,4 @@ focus_tree = {
 			}
 		}
 	}
-	
-	focus = {
-		id = POL_the_bombe
-		icon = GFX_goal_generic_radar
-		prerequisite = { focus = POL_expand_polish_intelligence }
-		available = {
-		}
-
-		x = 4
-		y = 1
-		relative_position_id = POL_expand_polish_intelligence
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = {
-				name = POL_the_bombe
-				bonus = 1.0
-				uses = 1
-				category = computing_tech
-			}
-		}
-	}
-
-	focus = {
-		id = POL_the_bombe_no_mtg
-		icon = GFX_goal_generic_radar
-		prerequisite = { focus = POL_expand_polish_intelligence_no_mtg }
-		available = {
-		}
-
-		x = 4
-		y = 1
-		relative_position_id = POL_expand_polish_intelligence_no_mtg
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = {
-				name = POL_the_bombe
-				bonus = 1.0
-				uses = 1
-				category = computing_tech
-			}
-		}
-	}
-
-	focus = {
-		id = POL_the_cyclometer
-		icon = GFX_goal_generic_production2
-		prerequisite = { focus = POL_expand_polish_intelligence }
-		available = {
-		}
-
-		x = 2
-		y = 1
-		relative_position_id = POL_expand_polish_intelligence
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			if = {
-				limit = {
-					NOT = { has_dlc = "La Resistance" }
-				}
-				add_tech_bonus = {
-					name = POL_the_cyclometer
-					bonus = 1.0
-					uses = 1
-					category = encryption_tech
-					category = decryption_tech
-				}
-			}
-			else = {
-				hidden_effect = {
-					set_technology = { lar_decryption_bonus_tech = 1 }
-				}
-				custom_effect_tooltip = lar_decryption_bonus_tt
-			}
-		}
-	}
-
-	focus = {
-		id = POL_the_cyclometer_no_mtg
-		icon = GFX_goal_generic_production2
-		prerequisite = { focus = POL_expand_polish_intelligence_no_mtg }
-		available = {
-		}
-
-		x = 2
-		y = 1
-		relative_position_id = POL_expand_polish_intelligence_no_mtg
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			if = {
-				limit = {
-					NOT = { has_dlc = "La Resistance" }
-				}
-				add_tech_bonus = {
-					name = POL_the_cyclometer
-					bonus = 1.0
-					uses = 1
-					category = encryption_tech
-					category = decryption_tech
-				}
-			}
-			else = {
-				hidden_effect = {
-					set_technology = { lar_decryption_bonus_tech = 1 }
-				}
-				custom_effect_tooltip = lar_decryption_bonus_tt
-			}
-		}
-	}
-
-
-}		
+}

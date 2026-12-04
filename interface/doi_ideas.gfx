@@ -325,4 +325,14 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/POL_state_fuel_reserves_idea.dds"
 	}
 
+	spriteType = {
+		name = "GFX_idea_POL_invest_in_research_idea"
+		texturefile = "gfx/interface/ideas/POL_invest_in_research_idea.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_POL_advanced_cryptography_idea"
+		texturefile = "gfx/interface/ideas/POL_advanced_cryptography_idea.dds"
+	}
+
 }
