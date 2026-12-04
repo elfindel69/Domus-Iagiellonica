@@ -748,6 +748,7 @@ country = {
 	}
 
 	POL_invest_in_research_idea = {
+		picture = GFX_idea_POL_invest_in_research_idea
 		allowed = {
 			always = no
 			original_tag = POL
@@ -762,6 +763,7 @@ country = {
 	}
 
 	POL_advanced_cryptography_idea = {
+		picture = GFX_idea_POL_advanced_cryptography_idea
 		allowed = {
 			always = no
 		}

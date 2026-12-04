@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_focus_POL_the_cipher_bureau
+		texturefile = "gfx/interface/goals/GFX_focus_POL_the_cipher_bureau.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_the_cyclometer
+		texturefile = "gfx/interface/goals/GFX_focus_POL_the_cyclometer.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_the_bombe
+		texturefile = "gfx/interface/goals/GFX_focus_POL_the_bombe.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_warsaw_polytechnic
+		texturefile = "gfx/interface/goals/GFX_focus_POL_warsaw_polytechnic.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_electronics_research
+		texturefile = "gfx/interface/goals/GFX_focus_POL_electronics_research.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_institute_for_advanced_research
+		texturefile = "gfx/interface/goals/GFX_focus_POL_institute_for_advanced_research.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_wunderwaffen_programme
+		texturefile = "gfx/interface/goals/GFX_focus_POL_wunderwaffen_programme.dds"
+	}
+}
