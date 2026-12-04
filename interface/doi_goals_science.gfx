@@ -27,4 +27,40 @@ spriteTypes = {
 		name = GFX_focus_POL_wunderwaffen_programme
 		texturefile = "gfx/interface/goals/GFX_focus_POL_wunderwaffen_programme.dds"
 	}
+	spriteType = {
+		name = GFX_focus_POL_invest_in_research_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_invest_in_research_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_add_research_slot_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_add_research_slot_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_research_radars_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_research_radars_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_develop_radars_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_develop_radars_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_advanced_cryptography
+		texturefile = "gfx/interface/goals/GFX_focus_POL_advanced_cryptography.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_rocket_research
+		texturefile = "gfx/interface/goals/GFX_focus_POL_rocket_research.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_jet_aircraft_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_jet_aircraft_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_nuclear_research
+		texturefile = "gfx/interface/goals/GFX_focus_POL_nuclear_research.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_atomic_weapons
+		texturefile = "gfx/interface/goals/GFX_focus_POL_atomic_weapons.dds"
+	}
 }

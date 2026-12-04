@@ -2168,7 +2168,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_invest_in_research_focus
-		icon = GFX_focus_research2
+		icon = GFX_focus_POL_invest_in_research_focus
 		x = 42
 		y = 0
 		cost = 5
@@ -2180,7 +2180,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_add_research_slot_focus
-		icon = GFX_focus_research
+		icon = GFX_focus_POL_add_research_slot_focus
 		prerequisite = {
 			focus = POL_invest_in_research_focus
 		}
@@ -2279,7 +2279,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_research_radars_focus
-		icon = GFX_goal_generic_radar
+		icon = GFX_focus_POL_research_radars_focus
 		prerequisite = { focus = POL_warsaw_polytechnic }
 		available = {
 			date > 1938.1.1
@@ -2310,7 +2310,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_develop_radars_focus
-		icon = GFX_goal_generic_radar
+		icon = GFX_focus_POL_develop_radars_focus
 		prerequisite = {
 			focus = POL_research_radars_focus
 		}
@@ -2392,7 +2392,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_advanced_cryptography
-		icon = GFX_focus_generic_radio_communication
+		icon = GFX_focus_POL_advanced_cryptography
 		prerequisite = { focus = POL_the_cyclometer }
 		prerequisite = { focus = POL_the_bombe }
 		available = {
@@ -2415,7 +2415,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_rocket_research
-		icon = GFX_focus_rocketry
+		icon = GFX_focus_POL_rocket_research
 		prerequisite = { focus = POL_institute_for_advanced_research }
 		x = -2
 		y = 1
@@ -2441,7 +2441,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_jet_aircraft_focus
-		icon = GFX_focus_generic_jet_planes
+		icon = GFX_focus_POL_jet_aircraft_focus
 		prerequisite = { focus = POL_rocket_research }
 		x = 0
 		y = 1
@@ -2485,7 +2485,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_nuclear_research
-		icon = GFX_focus_generic_nuclear_development
+		icon = GFX_focus_POL_nuclear_research
 		prerequisite = { focus = POL_institute_for_advanced_research }
 		x = 2
 		y = 1
@@ -2506,7 +2506,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_atomic_weapons
-		icon = GFX_focus_GER_wunderwaffe_inner_circle
+		icon = GFX_focus_POL_atomic_weapons
 		prerequisite = { focus = POL_nuclear_research }
 		x = 0
 		y = 1
