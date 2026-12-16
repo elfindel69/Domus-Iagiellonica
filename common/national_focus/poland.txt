@@ -2222,7 +2222,7 @@ focus_tree = {
 		id = POL_the_cipher_bureau
 		icon = GFX_focus_POL_the_cipher_bureau
 		prerequisite = { focus = POL_invest_in_research_focus }
-		x = -6
+		x = -7
 		y = 1
 		relative_position_id = POL_invest_in_research_focus
 		cost = 5
@@ -2272,7 +2272,7 @@ focus_tree = {
 		id = POL_warsaw_polytechnic
 		icon = GFX_focus_POL_warsaw_polytechnic
 		prerequisite = { focus = POL_invest_in_research_focus }
-		x = -2
+		x = -3
 		y = 1
 		relative_position_id = POL_invest_in_research_focus
 		cost = 5
