@@ -47,4 +47,40 @@ spriteTypes = {
 		name = GFX_focus_POL_planned_federal_development
 		texturefile = "gfx/interface/goals/GFX_focus_POL_planned_federal_development.dds"
 	}
+	spriteType = {
+		name = GFX_focus_POL_revive_the_polish_economy
+		texturefile = "gfx/interface/goals/GFX_focus_POL_revive_the_polish_economy.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_boost_central_region_industry
+		texturefile = "gfx/interface/goals/GFX_focus_POL_boost_central_region_industry.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_expand_military_industry
+		texturefile = "gfx/interface/goals/GFX_focus_POL_expand_military_industry.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_revitalize_ruthenia
+		texturefile = "gfx/interface/goals/GFX_focus_POL_revitalize_ruthenia.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_expand_katowice_mines
+		texturefile = "gfx/interface/goals/GFX_focus_POL_expand_katowice_mines.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_baltic_steel
+		texturefile = "gfx/interface/goals/GFX_focus_POL_baltic_steel.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_warsaw_main_railway_station
+		texturefile = "gfx/interface/goals/GFX_focus_POL_warsaw_main_railway_station.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_fill_the_railways_gaps
+		texturefile = "gfx/interface/goals/GFX_focus_POL_fill_the_railways_gaps.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_national_defence_fund
+		texturefile = "gfx/interface/goals/GFX_focus_POL_national_defence_fund.dds"
+	}
 }

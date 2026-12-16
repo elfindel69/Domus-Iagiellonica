@@ -796,6 +796,7 @@ country = {
 	}
 
 	POL_revive_economy_idea = {
+		picture = GFX_idea_POL_revive_economy_idea
 		allowed = {
 			original_tag = POL
 			always = no
@@ -807,12 +808,22 @@ country = {
 
 		removal_cost = -1
 
-		picture = man_five_year_plan_industry
-
 		modifier = {
 			production_speed_buildings_factor = 0.15
 			production_speed_infrastructure_factor = 0.15
 			consumer_goods_factor = -0.1
+		}
+	}
+	POL_national_defence_fund_idea = {
+		picture = GFX_idea_POL_national_defence_fund_idea
+		allowed = {
+			original_tag = POL
+			always = no
+		}
+		removal_cost = -1
+		modifier = {
+			production_speed_arms_factory_factor = 0.1
+			war_support_factor = 0.05
 		}
 	}
 	pro_neutrality_diplomacy = {
