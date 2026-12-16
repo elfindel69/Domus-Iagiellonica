@@ -355,4 +355,24 @@ spriteTypes = {
 		name = "GFX_idea_POL_confiscated_royal_wealth"
 		texturefile = "gfx/interface/ideas/POL_confiscated_royal_wealth.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_POL_victors_of_1918_reassessed"
+		texturefile = "gfx/interface/ideas/POL_victors_of_1918_reassessed.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_victors_of_1918_reformed"
+		texturefile = "gfx/interface/ideas/POL_victors_of_1918_reformed.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_heirs_of_the_grand_offensive_idea"
+		texturefile = "gfx/interface/ideas/POL_heirs_of_the_grand_offensive_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_defenders_of_the_commonwealth_idea"
+		texturefile = "gfx/interface/ideas/POL_defenders_of_the_commonwealth_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_mobile_strategic_reserve_idea"
+		texturefile = "gfx/interface/ideas/POL_mobile_strategic_reserve_idea.dds"
+	}
 }
