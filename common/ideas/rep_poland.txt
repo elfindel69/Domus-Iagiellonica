@@ -779,7 +779,7 @@ country = {
 	}
 
 	POL_focus_on_specialized_research = {
-		picture = GFX_idea_GER_wunderwaffen
+		picture = GFX_idea_POL_focus_on_specialized_research
 
 		allowed = {
 			original_tag = POL
@@ -862,7 +862,7 @@ country = {
 			war_support_factor = 0.05
 		}
 
-		picture = generic_king_handled
+		picture = GFX_idea_POL_exiled_royal_family
 
 		removal_cost = -1
 	}
@@ -883,7 +883,7 @@ country = {
 			production_speed_dockyard_factor = 0.20
 		}
 
-		picture = generic_foreign_capital
+		picture = GFX_idea_POL_confiscated_royal_wealth
 
 		removal_cost = -1
 	}

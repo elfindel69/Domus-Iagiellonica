@@ -343,4 +343,16 @@ spriteTypes = {
 		name = "GFX_idea_POL_national_defence_fund_idea"
 		texturefile = "gfx/interface/ideas/POL_national_defence_fund_idea.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_POL_focus_on_specialized_research"
+		texturefile = "gfx/interface/ideas/POL_focus_on_specialized_research.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_exiled_royal_family"
+		texturefile = "gfx/interface/ideas/POL_exiled_royal_family.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_POL_confiscated_royal_wealth"
+		texturefile = "gfx/interface/ideas/POL_confiscated_royal_wealth.dds"
+	}
 }
