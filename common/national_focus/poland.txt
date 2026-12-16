@@ -1132,7 +1132,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_revive_the_polish_economy
-		icon = GFX_focus_POL_the_four_year_plan
+		icon = GFX_focus_POL_revive_the_polish_economy
 		x = 20
 		y = 0
 		cost = 5
@@ -1162,7 +1162,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_boost_central_region_industry
-		icon = GFX_goal_generic_construction
+		icon = GFX_focus_POL_boost_central_region_industry
 		prerequisite = { focus = POL_a_commonwealth_divided_by_development }
 		x = -4
 		y = 1
@@ -1249,7 +1249,7 @@ focus_tree = {
 	}
 	focus = {
 		id = POL_expand_military_industry
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_POL_expand_military_industry
 		prerequisite = { focus = POL_boost_central_region_industry }
 		x = -1
 		y = 1
@@ -1308,7 +1308,7 @@ focus_tree = {
 	}
 	focus = {
 		id = POL_revitalize_ruthenia
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_POL_revitalize_ruthenia
 		prerequisite = { focus = POL_develop_the_eastern_commonwealth }
 		x = -1
 		y = 1
@@ -1381,7 +1381,7 @@ focus_tree = {
 	
 	focus = {
 		id = POL_expand_katowice_mines
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_POL_expand_katowice_mines
 		prerequisite = { focus = POL_expand_military_industry }
 		x = 0
 		y = 1
@@ -1417,7 +1417,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_baltic_steel
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_POL_baltic_steel
 		prerequisite = { focus = POL_develop_gdansk_and_prussia }
 		x = 0
 		y = 1
@@ -1468,7 +1468,7 @@ focus_tree = {
 	
 	focus = {
 		id = POL_warsaw_main_railway_station
-		icon = GFX_focus_POL_warsaw_main_station
+		icon = GFX_focus_POL_warsaw_main_railway_station
 		prerequisite = { focus = POL_boost_central_region_industry }
 		x = 3
 		y = 1
@@ -1564,7 +1564,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_fill_the_railways_gaps
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_POL_fill_the_railways_gaps
 		prerequisite = { focus = POL_warsaw_main_railway_station }
 		prerequisite = { focus = POL_invest_in_ukrainian_borderlands }
 		x = 0
@@ -1642,7 +1642,7 @@ focus_tree = {
 	
 	focus = {
 		id = POL_national_defence_fund
-		icon = GFX_goal_generic_defence
+		icon = GFX_focus_POL_national_defence_fund
 		prerequisite = { focus = POL_integrate_the_commonwealth_market }
 		x = 0
 		y = 1
@@ -2191,6 +2191,26 @@ focus_tree = {
 		
 		available = {
 			num_of_owned_factories > 75
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = POL_sixth_research_slot
+		icon = GFX_focus_POL_sixth_research_slot
+		prerequisite = { focus = POL_add_research_slot_focus }
+		x = 0
+		y = 1
+		relative_position_id = POL_add_research_slot_focus
+		cost = 10
+		available = {
+			OR = {
+				date > 1943.1.1
+				num_of_owned_factories > 100
+			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {

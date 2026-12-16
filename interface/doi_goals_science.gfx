@@ -63,4 +63,8 @@ spriteTypes = {
 		name = GFX_focus_POL_atomic_weapons
 		texturefile = "gfx/interface/goals/GFX_focus_POL_atomic_weapons.dds"
 	}
+	spriteType = {
+		name = GFX_focus_POL_sixth_research_slot
+		texturefile = "gfx/interface/goals/GFX_focus_POL_sixth_research_slot.dds"
+	}
 }
