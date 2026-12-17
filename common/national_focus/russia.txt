@@ -7641,7 +7641,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_timed_idea = {
-				idea = POL_communist_government
+				idea = RUE_communist_government
 				days = 720
 			}
 		}
@@ -7671,6 +7671,15 @@ focus_tree = {
 			set_politics = {
 				ruling_party = communism
 				elections_allowed = no
+			}
+			add_country_leader_role = {
+				character = RUE_nikolay_bukharin
+				country_leader = {
+					ideology = marxism
+					traits = { defender_of_the_peasantry }
+					expire = "1965.1.1.1"
+				}
+				promote_leader = yes
 			}
 		}
 	}
@@ -8032,7 +8041,7 @@ focus_tree = {
 		available = {
 			
 			has_country_leader = {
-				character = RUE_iosif_stalin
+				character = RUE_nikolay_bukharin
 				ruling_only = yes
 			}
 		}
