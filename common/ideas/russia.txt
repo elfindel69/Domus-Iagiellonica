@@ -7236,7 +7236,8 @@ ideas = {
   #####     #    #    #  ######  #  #    #   ####   #    #  #    #  #####          #     #    #  #    #  #    #    #     ####   #    #
 
 
-		stalingrad_tractor_factory = {
+		RUE_tsaritsyn_tractor_factory = {
+			picture = stalingrad_tractor_factory
 
 			allowed = {
 				original_tag = RUE
@@ -7257,8 +7258,8 @@ ideas = {
 			}
 		}
 
-		stalingrad_tractor_factory_improved = { #NSB
-			name = stalingrad_tractor_factory
+		RUE_tsaritsyn_tractor_factory_improved = { #NSB
+			name = RUE_tsaritsyn_tractor_factory
 
 			picture = stalingrad_tractor_factory
 
@@ -7291,7 +7292,8 @@ ideas = {
  #######  ######  #    #  #  #    #   ####   #    #  #    #  #####       #         ####   ######    #      #    ######   ####   #    #  #    #  #   ####   #    #  ######
 
 
-		leningrad_politechnical_institute = {
+		RUE_petrograd_polytechnical_institute = {
+			picture = leningrad_politechnical_institute
 
 			allowed = {
 				original_tag = RUE
@@ -7312,8 +7314,8 @@ ideas = {
 			}
 		}
 
-		leningrad_politechnical_institute_improved = {
-			name = leningrad_politechnical_institute
+		RUE_petrograd_polytechnical_institute_improved = {
+			name = RUE_petrograd_polytechnical_institute
 
 			picture = leningrad_politechnical_institute
 
