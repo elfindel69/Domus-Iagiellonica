@@ -53,6 +53,58 @@ country = {
 			land_doctrine_cost_factor = 0.05
 		}
 	}
+	POL_victors_of_1918_reassessed = {
+		picture = GFX_idea_POL_victors_of_1918_reassessed
+		allowed = { always = no original_tag = POL }
+		modifier = {
+			war_support_factor = 0.10
+			max_planning_factor = 0.10
+			army_experience_gain_factor = -0.05
+			land_doctrine_cost_factor = 0.025
+		}
+	}
+	POL_victors_of_1918_reformed = {
+		picture = GFX_idea_POL_victors_of_1918_reformed
+		allowed = { always = no original_tag = POL }
+		modifier = {
+			war_support_factor = 0.10
+			max_planning_factor = 0.10
+			army_experience_gain_factor = 0.05
+		}
+	}
+	POL_heirs_of_the_grand_offensive_idea = {
+		picture = GFX_idea_POL_heirs_of_the_grand_offensive_idea
+		allowed = { always = no original_tag = POL }
+		modifier = {
+			war_support_factor = 0.10
+			max_planning_factor = 0.15
+			planning_speed = 0.10
+			army_artillery_attack_factor = 0.05
+			army_experience_gain_factor = 0.05
+		}
+	}
+	POL_defenders_of_the_commonwealth_idea = {
+		picture = GFX_idea_POL_defenders_of_the_commonwealth_idea
+		allowed = { always = no original_tag = POL }
+		modifier = {
+			war_support_factor = 0.10
+			max_planning_factor = 0.10
+			max_dig_in_factor = 0.15
+			army_defence_factor = 0.05
+			army_experience_gain_factor = 0.05
+		}
+	}
+	POL_mobile_strategic_reserve_idea = {
+		picture = GFX_idea_POL_mobile_strategic_reserve_idea
+		allowed = { always = no original_tag = POL }
+		modifier = {
+			war_support_factor = 0.10
+			max_planning_factor = 0.10
+			army_speed_factor = 0.05
+			supply_consumption_factor = -0.05
+			army_experience_gain_factor = 0.05
+		}
+	}
 
 	POL_three_seas_overstretch = {
 		picture = GFX_idea_POL_three_seas_overstretch

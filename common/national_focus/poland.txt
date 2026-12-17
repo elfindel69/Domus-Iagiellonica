@@ -2662,6 +2662,266 @@ focus_tree = {
 	}
 
 	focus = {
+		id = POL_lessons_of_the_grand_eastern_offensive
+		icon = GFX_focus_POL_lessons_of_the_grand_eastern_offensive
+		prerequisite = { focus = POL_army_modernisation }
+		available = { has_idea = POL_victors_of_1918 }
+		x = 0
+		y = 1
+		relative_position_id = POL_army_modernisation
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = POL_victors_of_1918 } swap_ideas = { remove_idea = POL_victors_of_1918 add_idea = POL_victors_of_1918_reassessed } }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_reform_the_general_staff
+		icon = GFX_focus_POL_reform_the_general_staff
+		prerequisite = { focus = POL_lessons_of_the_grand_eastern_offensive }
+		x = 1
+		y = 1
+		relative_position_id = POL_lessons_of_the_grand_eastern_offensive
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = POL_reform_the_general_staff cost_reduction = 0.25 uses = 1 category = land_doctrine }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = POL_standardise_commonwealth_equipment
+		icon = GFX_focus_POL_standardise_commonwealth_equipment
+		prerequisite = { focus = POL_reform_the_general_staff }
+		x = 0
+		y = 1
+		relative_position_id = POL_reform_the_general_staff
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_standardise_commonwealth_equipment bonus = 0.75 uses = 1 category = infantry_weapons }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_prepare_for_modern_war
+		icon = GFX_focus_POL_prepare_for_modern_war
+		prerequisite = { focus = POL_standardise_commonwealth_equipment }
+		x = 0
+		y = 1
+		relative_position_id = POL_standardise_commonwealth_equipment
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = POL_victors_of_1918_reassessed } swap_ideas = { remove_idea = POL_victors_of_1918_reassessed add_idea = POL_victors_of_1918_reformed } }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_heirs_of_the_grand_offensive
+		icon = GFX_focus_POL_heirs_of_the_grand_offensive
+		prerequisite = { focus = POL_prepare_for_modern_war }
+		mutually_exclusive = { focus = POL_defenders_of_the_commonwealth focus = POL_mobile_strategic_reserve }
+		x = -6
+		y = 1
+		relative_position_id = POL_prepare_for_modern_war
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			swap_ideas = { remove_idea = POL_victors_of_1918_reformed add_idea = POL_heirs_of_the_grand_offensive_idea }
+			add_doctrine_cost_reduction = { name = POL_heirs_of_the_grand_offensive cost_reduction = 0.25 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = POL_mass_the_artillery
+		icon = GFX_focus_POL_mass_the_artillery
+		prerequisite = { focus = POL_heirs_of_the_grand_offensive }
+		x = 0
+		y = 1
+		relative_position_id = POL_heirs_of_the_grand_offensive
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_mass_the_artillery bonus = 0.75 uses = 1 category = artillery }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_coordinate_the_attack
+		icon = GFX_focus_POL_coordinate_the_attack
+		prerequisite = { focus = POL_mass_the_artillery }
+		x = 0
+		y = 1
+		relative_position_id = POL_mass_the_artillery
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = POL_coordinate_the_attack cost_reduction = 0.25 uses = 1 category = land_doctrine }
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = POL_experienced_general_staff
+		icon = GFX_focus_POL_experienced_general_staff
+		prerequisite = { focus = POL_coordinate_the_attack }
+		x = 0
+		y = 1
+		relative_position_id = POL_coordinate_the_attack
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = POL_defenders_of_the_commonwealth
+		icon = GFX_focus_POL_defenders_of_the_commonwealth
+		prerequisite = { focus = POL_prepare_for_modern_war }
+		mutually_exclusive = { focus = POL_heirs_of_the_grand_offensive focus = POL_mobile_strategic_reserve }
+		x = 0
+		y = 1
+		relative_position_id = POL_prepare_for_modern_war
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			swap_ideas = { remove_idea = POL_victors_of_1918_reformed add_idea = POL_defenders_of_the_commonwealth_idea }
+			add_doctrine_cost_reduction = { name = POL_defenders_of_the_commonwealth cost_reduction = 0.25 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = POL_hold_the_river_lines
+		icon = GFX_focus_POL_hold_the_river_lines
+		prerequisite = { focus = POL_defenders_of_the_commonwealth }
+		x = 0
+		y = 1
+		relative_position_id = POL_defenders_of_the_commonwealth
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_hold_the_river_lines bonus = 0.75 uses = 1 category = support_tech }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_fortify_the_commonwealth
+		icon = GFX_focus_POL_fortify_the_commonwealth
+		prerequisite = { focus = POL_hold_the_river_lines }
+		x = 0
+		y = 1
+		relative_position_id = POL_hold_the_river_lines
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { controls_state = 10 } 10 = { add_building_construction = { type = bunker province = 3544 level = 2 instant_build = yes } } }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_defend_the_homeland
+		icon = GFX_focus_POL_defend_the_homeland
+		prerequisite = { focus = POL_fortify_the_commonwealth }
+		x = 0
+		y = 1
+		relative_position_id = POL_fortify_the_commonwealth
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = POL_mobile_strategic_reserve
+		icon = GFX_focus_POL_mobile_strategic_reserve
+		prerequisite = { focus = POL_prepare_for_modern_war }
+		mutually_exclusive = { focus = POL_heirs_of_the_grand_offensive focus = POL_defenders_of_the_commonwealth }
+		x = 6
+		y = 1
+		relative_position_id = POL_prepare_for_modern_war
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			swap_ideas = { remove_idea = POL_victors_of_1918_reformed add_idea = POL_mobile_strategic_reserve_idea }
+			add_doctrine_cost_reduction = { name = POL_mobile_strategic_reserve cost_reduction = 0.25 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = POL_modernise_the_reserve_cavalry
+		icon = GFX_focus_POL_modernise_the_reserve_cavalry
+		prerequisite = { focus = POL_mobile_strategic_reserve }
+		x = 0
+		y = 1
+		relative_position_id = POL_mobile_strategic_reserve
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_modernise_the_reserve_cavalry bonus = 0.75 uses = 1 category = motorized_equipment }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_armoured_reserve
+		icon = GFX_focus_POL_armoured_reserve
+		prerequisite = { focus = POL_modernise_the_reserve_cavalry }
+		x = 0
+		y = 1
+		relative_position_id = POL_modernise_the_reserve_cavalry
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_armoured_reserve bonus = 0.75 uses = 1 category = armor }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_rapid_response_logistics
+		icon = GFX_focus_POL_rapid_response_logistics
+		prerequisite = { focus = POL_armoured_reserve }
+		x = 0
+		y = 1
+		relative_position_id = POL_armoured_reserve
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_rapid_response_logistics bonus = 0.75 uses = 1 category = support_tech }
+			add_command_power = 20
+		}
+	}
+
+	focus = {
 		id = POL_modernising_the_cavalry
 		icon = GFX_goal_generic_cavalry
 		prerequisite = { focus = POL_army_modernisation }
@@ -2915,12 +3175,10 @@ focus_tree = {
 	focus = {
 		id = POL_air_base_expansion
 		icon = GFX_goal_generic_air_production
-		prerequisite = { focus = POL_standardisation_of_equipment }
-		relative_position_id = POL_standardisation_of_equipment
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		
-		x = 3
-		y = 1
+		x = 66
+		y = 0
 		cost = 10
 
 		ai_will_do = {

@@ -1,0 +1,66 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_focus_POL_lessons_of_the_grand_eastern_offensive
+		texturefile = "gfx/interface/goals/GFX_focus_POL_lessons_of_the_grand_eastern_offensive.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_reform_the_general_staff
+		texturefile = "gfx/interface/goals/GFX_focus_POL_reform_the_general_staff.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_standardise_commonwealth_equipment
+		texturefile = "gfx/interface/goals/GFX_focus_POL_standardise_commonwealth_equipment.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_prepare_for_modern_war
+		texturefile = "gfx/interface/goals/GFX_focus_POL_prepare_for_modern_war.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_heirs_of_the_grand_offensive
+		texturefile = "gfx/interface/goals/GFX_focus_POL_heirs_of_the_grand_offensive.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_defenders_of_the_commonwealth
+		texturefile = "gfx/interface/goals/GFX_focus_POL_defenders_of_the_commonwealth.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_mobile_strategic_reserve
+		texturefile = "gfx/interface/goals/GFX_focus_POL_mobile_strategic_reserve.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_mass_the_artillery
+		texturefile = "gfx/interface/goals/GFX_focus_POL_mass_the_artillery.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_coordinate_the_attack
+		texturefile = "gfx/interface/goals/GFX_focus_POL_coordinate_the_attack.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_experienced_general_staff
+		texturefile = "gfx/interface/goals/GFX_focus_POL_experienced_general_staff.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_hold_the_river_lines
+		texturefile = "gfx/interface/goals/GFX_focus_POL_hold_the_river_lines.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_fortify_the_commonwealth
+		texturefile = "gfx/interface/goals/GFX_focus_POL_fortify_the_commonwealth.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_defend_the_homeland
+		texturefile = "gfx/interface/goals/GFX_focus_POL_defend_the_homeland.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_modernise_the_reserve_cavalry
+		texturefile = "gfx/interface/goals/GFX_focus_POL_modernise_the_reserve_cavalry.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_armoured_reserve
+		texturefile = "gfx/interface/goals/GFX_focus_POL_armoured_reserve.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_rapid_response_logistics
+		texturefile = "gfx/interface/goals/GFX_focus_POL_rapid_response_logistics.dds"
+	}
+}
