@@ -1,0 +1,175 @@
+# Prototype designs unlocked through the Polish modernization focuses.
+# allow_without_tech registers a design; its chassis or airframe still needs research before production.
+POL_register_10tp_design = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		create_equipment_variant = {
+			name = "10TP"
+			type = light_tank_chassis_1
+			allow_without_tech = yes
+			modules = {
+				main_armament_slot = tank_small_cannon_2
+				turret_type_slot = tank_light_two_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+			}
+			upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 1 }
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "10TP"
+			type = light_tank_equipment_2
+			allow_without_tech = yes
+			upgrades = { tank_gun_upgrade = 2 tank_engine_upgrade = 3 tank_armor_upgrade = 1 }
+		}
+	}
+}
+POL_register_14tp_design = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		create_equipment_variant = {
+			name = "14TP"
+			type = light_tank_chassis_2
+			allow_without_tech = yes
+			modules = {
+				main_armament_slot = tank_small_cannon_2
+				turret_type_slot = tank_light_two_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = tank_radio_1
+			}
+			upgrades = { tank_nsb_engine_upgrade = 3 tank_nsb_armor_upgrade = 3 }
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "14TP"
+			type = light_tank_equipment_2
+			allow_without_tech = yes
+			upgrades = { tank_gun_upgrade = 3 tank_engine_upgrade = 2 tank_armor_upgrade = 3 }
+		}
+	}
+}
+POL_register_p50_design = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		create_equipment_variant = {
+			name = "PZL P.50 Jastrząb"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = light_mg_2x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = empty
+			}
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "PZL P.50 Jastrząb"
+			type = fighter_equipment_1
+			allow_without_tech = yes
+			upgrades = { plane_gun_upgrade = 2 plane_engine_upgrade = 2 plane_reliability_upgrade = 1 }
+		}
+	}
+}
+POL_register_p46_design = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		create_equipment_variant = {
+			name = "PZL P.46 Sum"
+			type = small_plane_cas_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = lmg_defense_turret_2x
+			}
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "PZL P.46 Sum"
+			type = CAS_equipment_2
+			allow_without_tech = yes
+			upgrades = { plane_cas_upgrade = 2 plane_range_upgrade = 1 plane_reliability_upgrade = 1 }
+		}
+	}
+}
+POL_register_p37_design = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		create_equipment_variant = {
+			name = "PZL P.37B Łoś"
+			type = medium_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = lmg_defense_turret
+			}
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "PZL P.37B Łoś"
+			type = tac_bomber_equipment_1
+			allow_without_tech = yes
+			upgrades = { plane_engine_upgrade = 1 plane_range_upgrade = 1 plane_reliability_upgrade = 1 }
+		}
+	}
+}
+POL_register_p49_design = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		create_equipment_variant = {
+			name = "PZL P.49 Miś"
+			type = large_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_2_4x
+				special_type_slot_1 = lmg_defense_turret
+			}
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "PZL P.49 Miś"
+			type = strat_bomber_equipment_1
+			allow_without_tech = yes
+			upgrades = { plane_engine_upgrade = 1 plane_range_upgrade = 1 plane_reliability_upgrade = 1 }
+		}
+	}
+}
+POL_register_lew_morski_design = {
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		create_equipment_variant = {
+			name = "Lew Morski"
+			type = small_plane_naval_bomber_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = lmg_defense_turret
+				special_type_slot_2 = floats
+			}
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Lew Morski"
+			type = nav_bomber_equipment_2
+			allow_without_tech = yes
+			upgrades = { plane_engine_upgrade = 1 plane_range_upgrade = 2 plane_reliability_upgrade = 1 }
+		}
+	}
+}
