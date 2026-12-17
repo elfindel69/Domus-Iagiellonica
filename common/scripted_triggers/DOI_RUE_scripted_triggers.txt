@@ -1,0 +1,28 @@
+# DOI replacements for missing country-scope Soviet triggers.
+# Deliberately limited to predicates with clear semantics.
+RUE_is_major_not_original_sov = {
+	is_major = yes
+	NOT = { original_tag = RUE }
+	NOT = { original_tag = SOV }
+}
+
+# Chinese governments and regional warlords; exclude Japanese client tags
+# from the independent-government predicate, not from geographical identity.
+RUE_is_chinese_tag = {
+	OR = {
+		original_tag = CHI
+		original_tag = PRC
+		original_tag = GXC
+		original_tag = SHX
+		original_tag = XSM
+		original_tag = YUN
+		original_tag = SIK
+		original_tag = MAN
+		original_tag = MEN
+	}
+}
+
+RUE_is_free_chinese_tag = {
+	RUE_is_chinese_tag = yes
+	is_subject = no
+}
