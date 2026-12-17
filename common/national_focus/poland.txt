@@ -2817,7 +2817,7 @@ focus_tree = {
 		icon = GFX_goal_generic_cavalry
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_attract_foreign_motors }
-
+		
 		x = 2
 		y = 1
 		relative_position_id = POL_armoured_reserve
@@ -2844,7 +2844,7 @@ focus_tree = {
 		icon = GFX_goal_generic_cavalry
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_modernising_the_cavalry }
-
+		
 		x = 4
 		y = 1
 		relative_position_id = POL_armoured_reserve
@@ -2925,7 +2925,7 @@ focus_tree = {
 		id = POL_artillery_modernisation
 		icon = GFX_goal_generic_army_artillery
 		prerequisite = { focus = POL_mass_the_artillery }
-
+		
 		x = 0
 		y = 1
 		relative_position_id = POL_mass_the_artillery
@@ -2951,9 +2951,9 @@ focus_tree = {
 	focus = {
 		id = POL_anti_tank_guns
 		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = POL_mass_the_artillery focus = POL_hold_the_river_lines }
-
-		x = 3
+		prerequisite = { focus = POL_mass_the_artillery }
+		
+		x = -2
 		y = 1
 		relative_position_id = POL_mass_the_artillery
 		cost = 10
@@ -2979,7 +2979,7 @@ focus_tree = {
 		id = POL_anti_blitz_vehicles
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = POL_anti_tank_guns }
-
+		
 		x = 0
 		y = 1
 		relative_position_id = POL_anti_tank_guns
@@ -3000,7 +3000,7 @@ focus_tree = {
 		id = POL_adaptive_designs
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = POL_attract_foreign_motors }
-
+		
 		x = 1
 		y = 1
 		relative_position_id = POL_attract_foreign_motors
