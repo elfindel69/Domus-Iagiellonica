@@ -9392,14 +9392,16 @@ focus_tree = {
 		}
 		
 		bypass = {
-			OR = {
-				NOT = { country_exists = FRA }
-				FRA = { has_capitulated = yes }
-			}
 			NOT = {
-				any_other_country = {
-					is_faction_leader = yes
-					RUE_is_valid_collective_security_target = yes
+				OR = {
+					AND = {
+						country_exists = FRA
+						FRA = { RUE_is_valid_collective_security_target = yes }
+					}
+					any_other_country = {
+						is_faction_leader = yes
+						RUE_is_valid_collective_security_target = yes
+					}
 				}
 			}
 		}
@@ -9468,16 +9470,6 @@ focus_tree = {
 
 			custom_effect_tooltip = RUE_seek_a_defense_pact_with_the_allies_event_effects_tt
 
-			if = {
-				limit = {
-					country_exists = POL
-					POL = { RUE_is_valid_collective_security_target = yes }
-					var:RUE_collective_security_target = {
-						capital_scope = { is_on_continent = europe }
-					}
-				}
-				custom_effect_tooltip = RUE_seek_a_defense_pact_with_the_allies_poland_tt
-			}
 		}
 	}
 
