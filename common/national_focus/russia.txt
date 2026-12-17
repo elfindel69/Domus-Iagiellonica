@@ -6500,89 +6500,19 @@ focus_tree = {
 
 		available_if_capitulated = yes
 
+		available = { has_government = monarchist }
+
 		completion_reward = {
-			add_timed_idea = {
-				idea = RUE_king_rules_focus
-				days = 720
-			}
-			#Stability gain
+			add_timed_idea = { idea = RUE_king_rules_focus days = 720 }
 			if = {
-				limit = {
-					FRA = { has_government = monarchist }
-				}
-				FRA = {
-					add_ai_strategy = {
-						type = befriend
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = antagonize
-						id = ROOT
-						value = -200
-					}
-					RUE = {
-						add_ai_strategy = {
-							type = befriend
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = alliance
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = antagonize
-							id = PREV
-							value = -200
-						}
-					}
-				}
+				limit = { country_exists = FRA NOT = { has_war_with = FRA } FRA = { has_government = monarchist } }
+				add_opinion_modifier = { target = FRA modifier = RUE_strengthened_relations_with_us }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = RUE_strengthened_relations_with_us } }
 			}
 			if = {
-				limit = {
-					GER = { has_government = monarchist }
-				}
-				GER = {
-					add_ai_strategy = {
-						type = befriend
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = antagonize
-						id = ROOT
-						value = -200
-					}
-					RUE = {
-						add_ai_strategy = {
-							type = befriend
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = alliance
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = antagonize
-							id = PREV
-							value = -200
-						}
-					}
-				}
+				limit = { country_exists = GER NOT = { has_war_with = GER } GER = { OR = { has_government = monarchist has_government = neutrality } } }
+				add_opinion_modifier = { target = GER modifier = RUE_strengthened_relations_with_us }
+				GER = { add_opinion_modifier = { target = ROOT modifier = RUE_strengthened_relations_with_us } }
 			}
 		}
 	}
@@ -6609,12 +6539,14 @@ focus_tree = {
 		available_if_capitulated = no
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_royal_guard }
 			division_template = {
 				name = "Imperial Guards"
 				priority = 2
-				division_names_group = POL_INF_01
+
 				regiments = {
 					infantry = { x = 0 y = 0 }
 					infantry = { x = 0 y = 1 }
@@ -6634,7 +6566,7 @@ focus_tree = {
 			}
 			random_owned_controlled_state = {
 				limit = { ROOT = { has_full_control_of_state = PREV } }
-				prioritize = { 88 } #Krakow
+				prioritize = { 219 } # Moscow
 				create_unit = {
 					division = "name = \"Imperial Guards\" division_template = \"Imperial Guards\" start_experience_factor = 1.0" 
 					owner = RUE
@@ -6668,6 +6600,8 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_royal_officer_corps }
 			army_experience = 50
@@ -6687,6 +6621,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = monarchist
 		
 		}
 		
@@ -6749,9 +6684,11 @@ focus_tree = {
 			factor = 1
 		}
 
+		available = { has_government = monarchist country_exists = POL NOT = { has_war_with = POL } }
+
 		completion_reward = {
 			add_ideas = { RUE_polish_deal }
-			UBD = {
+			POL = {
 				add_timed_idea = {
 					idea = monarchist_influence
 					days = 720
@@ -6771,7 +6708,9 @@ focus_tree = {
 
 		prerequisite = { focus = RUE_and_the_rebuilding_begins }
 		available = {
-			UBD = { exists = yes }
+			has_government = monarchist
+			country_exists = UBD
+			NOT = { has_war_with = UBD }
 			
 		}
 
@@ -6802,6 +6741,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_monarchist_science }
 		}
@@ -6818,6 +6759,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
+
+		available = { has_government = monarchist }
 
 		completion_reward = {
 			add_ideas = { RUE_a_strong_army }
@@ -6843,6 +6786,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -6855,17 +6799,18 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_popularity = { 
-				ideology = monarchist
-				popularity = 0.1
-				}
+			if = {
+				limit = { has_government = monarchist }
+				add_popularity = { ideology = monarchist popularity = 0.1 }
+			}
+			else = { add_popularity = { ideology = neutrality popularity = 0.1 } }
 			add_stability = 0.025
 			random_owned_state = {
 				limit = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -6899,6 +6844,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -6916,7 +6862,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -6950,6 +6896,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7018,6 +6965,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7089,6 +7037,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7106,7 +7055,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7123,7 +7072,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7140,7 +7089,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7157,7 +7106,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7192,6 +7141,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7209,7 +7159,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7226,7 +7176,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7243,7 +7193,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7260,7 +7210,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7349,16 +7299,13 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			set_politics = {
-				ruling_party = neutrality
-				elections_allowed = yes
-			}
-			# if = {
-			# 	limit = {
-			# 		NOT = {has_idea = POL_jan_v}
-			# 	}
-			# 	add_ideas = POL_jan_v
-			#} 
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			promote_character = RUE_pyotr_wrangel
+			drop_cosmetic_tag = yes
+			remove_ideas = DOI_RUE_subordinated_crown
+			remove_ideas = DOI_RUE_nationalist_republic
+			clr_country_flag = DOI_RUE_crown_retained
+			clr_country_flag = DOI_RUE_republic_proclaimed
 		}
 	}
 	focus = {
@@ -7375,6 +7322,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7413,6 +7361,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7469,6 +7418,7 @@ focus_tree = {
 			factor = 1
 		}
 		available = {
+			has_government = neutrality
 		
 		}
 		bypass = {
@@ -7496,6 +7446,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7532,6 +7483,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7550,6 +7502,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_war_support = 0.15
+			add_country_leader_trait = DOI_RUE_architect_of_reconstruction
 		}
 	}
 	focus = {
