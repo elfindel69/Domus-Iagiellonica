@@ -1161,6 +1161,22 @@ focus_tree = {
 	}
 
 	focus = {
+		id = POL_a_commonwealth_divided_by_development
+		icon = GFX_focus_POL_a_commonwealth_divided_by_development
+		prerequisite = { focus = POL_revive_the_polish_economy }
+		x = 0
+		y = 1
+		relative_position_id = POL_revive_the_polish_economy
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			if = { limit = { NOT = { has_idea = POL_two_commonwealth_economies } } add_ideas = POL_two_commonwealth_economies }
+		}
+	}
+
+	focus = {
 		id = POL_boost_central_region_industry
 		icon = GFX_focus_POL_boost_central_region_industry
 		prerequisite = { focus = POL_a_commonwealth_divided_by_development }
@@ -1307,6 +1323,22 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = POL_develop_the_eastern_commonwealth
+		icon = GFX_focus_POL_develop_the_eastern_commonwealth
+		prerequisite = { focus = POL_a_commonwealth_divided_by_development }
+		x = 4
+		y = 1
+		relative_position_id = POL_a_commonwealth_divided_by_development
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = POL_eastern_development_bonus bonus = 1.0 uses = 1 category = construction_tech }
+		}
+	}
+
+	focus = {
 		id = POL_revitalize_ruthenia
 		icon = GFX_focus_POL_revitalize_ruthenia
 		prerequisite = { focus = POL_develop_the_eastern_commonwealth }
@@ -1411,6 +1443,59 @@ focus_tree = {
 				type = aluminium
 				amount = 12
 				state = 762
+			}
+		}
+	}
+
+	focus = {
+		id = POL_develop_gdansk_and_prussia
+		icon = GFX_focus_POL_develop_gdansk_and_prussia
+		prerequisite = { focus = POL_boost_central_region_industry }
+		x = 1
+		y = 1
+		relative_position_id = POL_boost_central_region_industry
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 85 }
+				85 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 85 }
+				85 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 63 }
+				63 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 63 }
+				63 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 763 }
+				763 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 763 }
+				763 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
 			}
 		}
 	}
@@ -1640,124 +1725,15 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-		id = POL_national_defence_fund
-		icon = GFX_focus_POL_national_defence_fund
-		prerequisite = { focus = POL_integrate_the_commonwealth_market }
-		x = 0
-		y = 1
-		relative_position_id = POL_integrate_the_commonwealth_market
-		cost = 10
 
-		ai_will_do = {
-			factor = 10
-		}
-
-		available = {
-			
-		}
-
-		
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		completion_reward = {
-			add_to_variable = {
-				var = POL_investments_var
-				value = 1
-			}
-			add_timed_idea = {
-				idea = POL_national_defence_fund_idea
-				days = 720
-			}
-		}
-	}
 
 	
 	
-	focus = {
-		id = POL_a_commonwealth_divided_by_development
-		icon = GFX_focus_POL_a_commonwealth_divided_by_development
-		prerequisite = { focus = POL_revive_the_polish_economy }
-		x = 0
-		y = 1
-		relative_position_id = POL_revive_the_polish_economy
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_political_power = 50
-			if = { limit = { NOT = { has_idea = POL_two_commonwealth_economies } } add_ideas = POL_two_commonwealth_economies }
-		}
-	}
 
-	focus = {
-		id = POL_develop_the_eastern_commonwealth
-		icon = GFX_focus_POL_develop_the_eastern_commonwealth
-		prerequisite = { focus = POL_a_commonwealth_divided_by_development }
-		x = 4
-		y = 1
-		relative_position_id = POL_a_commonwealth_divided_by_development
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_political_power = 25
-			add_tech_bonus = { name = POL_eastern_development_bonus bonus = 1.0 uses = 1 category = construction_tech }
-		}
-	}
 
-	focus = {
-		id = POL_develop_gdansk_and_prussia
-		icon = GFX_focus_POL_develop_gdansk_and_prussia
-		prerequisite = { focus = POL_boost_central_region_industry }
-		x = 1
-		y = 1
-		relative_position_id = POL_boost_central_region_industry
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			if = {
-				limit = { owns_state = 85 }
-				85 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { owns_state = 85 }
-				85 = {
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { owns_state = 63 }
-				63 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { owns_state = 63 }
-				63 = {
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { owns_state = 763 }
-				763 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { owns_state = 763 }
-				763 = {
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-		}
-	}
+
+
+
 
 	focus = {
 		id = POL_lithuanian_and_belarusian_infrastructure
@@ -1848,6 +1824,38 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			add_ideas = POL_commonwealth_market_links
+		}
+	}
+
+	focus = {
+		id = POL_national_defence_fund
+		icon = GFX_focus_POL_national_defence_fund
+		prerequisite = { focus = POL_integrate_the_commonwealth_market }
+		x = 0
+		y = 1
+		relative_position_id = POL_integrate_the_commonwealth_market
+		cost = 10
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			
+		}
+
+		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_to_variable = {
+				var = POL_investments_var
+				value = 1
+			}
+			add_timed_idea = {
+				idea = POL_national_defence_fund_idea
+				days = 720
+			}
 		}
 	}
 
@@ -3161,6 +3169,34 @@ focus_tree = {
 	}
 
 	focus = {
+		id = POL_air_innovations
+		icon = GFX_focus_POL_air_innovations
+		prerequisite = { focus = POL_air_command_reorganisation }
+		
+		x = 0
+		y = 1
+		relative_position_id = POL_air_command_reorganisation
+		cost = 10
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 10
+			add_doctrine_cost_reduction = {
+				name = POL_air_innovations
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			#1x50% research bonus to Air Doctrine Research
+		}
+	}
+
+	focus = {
 		id = POL_fighter_cas_specialisation
 		icon = GFX_focus_POL_fighter_cas_specialisation
 		prerequisite = { focus = POL_air_innovations }
@@ -3223,33 +3259,7 @@ focus_tree = {
 
 
 
-	focus = {
-		id = POL_air_innovations
-		icon = GFX_focus_POL_air_innovations
-		prerequisite = { focus = POL_air_command_reorganisation }
-		
-		x = 0
-		y = 1
-		relative_position_id = POL_air_command_reorganisation
-		cost = 10
 
-		ai_will_do = {
-			factor = 10
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			air_experience = 10
-			add_doctrine_cost_reduction = {
-				name = POL_air_innovations
-				cost_reduction = 0.5
-				uses = 1
-				category = air_doctrine
-			}
-			#1x50% research bonus to Air Doctrine Research
-		}
-	}
 
 	focus = {
 		id = POL_heavy_fighter_concept
