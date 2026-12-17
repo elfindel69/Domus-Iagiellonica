@@ -6096,3 +6096,107 @@ country_event = {
 		add_opinion_modifier = { target = FROM modifier = RUE_rejected_defensive_pact }
 	}
 }
+
+
+# DOI Japanese diplomatic proposals and replies.
+country_event = {
+	id = NSB_soviet_foreign_politics_events.262
+	title = soviet.23.t
+	desc = soviet.23.d
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = soviet.23.a
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { base = 10 modifier = { factor = 2 has_opinion = { target = FROM value > 50 } } }
+		add_opinion_modifier = { target = FROM modifier = border_conflict_reconciled }
+		if = {
+			limit = { FROM = { owns_state = 655 controls_state = 655 } }
+			transfer_state = 655
+		}
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.266 hours = 4 } }
+	}
+	option = {
+		name = NSB_soviet_foreign_politics_events.262.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_opinion = { target = FROM value < -50 } } }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.267 hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.266
+	title = NSB_soviet_foreign_politics_events.266.t
+	desc = NSB_soviet_foreign_politics_events.266.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.266.a
+		add_opinion_modifier = { target = FROM modifier = border_conflict_reconciled }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.267
+	title = NSB_soviet_foreign_politics_events.267.t
+	desc = NSB_soviet_foreign_politics_events.267.desc
+	picture = GFX_report_event_japanese_reply
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.267.a
+
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.263
+	title = NSB_soviet_foreign_politics_events.263.t
+	desc = NSB_soviet_foreign_politics_events.263.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.263.a
+		trigger = {
+			country_exists = USA
+			has_non_aggression_pact_with = FROM
+			NOT = { has_war_with = FROM is_in_faction_with = USA }
+			FROM = { NOT = { is_in_faction_with = USA } }
+		}
+		ai_chance = {
+			base = 10
+			modifier = { factor = 2 has_opinion = { target = FROM value > 50 } }
+			modifier = { factor = 10 has_war_with = USA }
+		}
+		FROM = { RUE_apply_japanese_american_pact = yes }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.268 hours = 1 } }
+	}
+	option = {
+		name = NSB_soviet_foreign_politics_events.263.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_opinion = { target = FROM value < -50 } } modifier = { factor = 100 strength_ratio = { tag = USA ratio < 0.5 } } }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.269 hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.268
+	title = NSB_soviet_foreign_politics_events.268.t
+	desc = NSB_soviet_foreign_politics_events.268.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.268.a
+
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.269
+	title = NSB_soviet_foreign_politics_events.269.t
+	desc = NSB_soviet_foreign_politics_events.269.desc
+	picture = GFX_report_event_japanese_reply
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.269.a
+
+	}
+}
