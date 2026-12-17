@@ -5996,3 +5996,103 @@ country_event = {
 		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.13 hours = 8 random_hours = 4 } }
 	}
 }
+
+
+# DOI bilateral agreements: no automatic third-party commitments.
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.1
+	title = NSB_soviet_soviet_german_trade_agreement.1.t
+	desc = NSB_soviet_soviet_german_trade_agreement.1.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.1.a
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { base = 5 modifier = { factor = 10 has_war = yes } }
+		FROM = { country_event = { id = NSB_soviet_soviet_german_trade_agreement.2 hours = 1 } }
+	}
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.1.b
+		ai_chance = { base = 1 }
+		FROM = { country_event = { id = NSB_soviet_soviet_german_trade_agreement.3 hours = 1 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.2
+	title = NSB_soviet_soviet_german_trade_agreement.2.t
+	desc = NSB_soviet_soviet_german_trade_agreement.2.desc
+	picture = GFX_report_event_molotov_ribentrop_handshake
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.2.a
+		if = {
+			limit = { country_exists = GER NOT = { has_war_with = GER } }
+			RUE_apply_german_trade_agreement = yes
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.3
+	title = NSB_soviet_soviet_german_trade_agreement.3.t
+	desc = NSB_soviet_soviet_german_trade_agreement.3.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.3.a
+		add_opinion_modifier = { target = FROM modifier = RUE_rejected_our_demands }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.1
+	title = NSB_soviet_policies_of_collective_security.1.t
+	desc = NSB_soviet_policies_of_collective_security.1.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.1.a
+		trigger = { is_subject = no NOT = { has_war_with = FROM } }
+		ai_chance = { base = 10 modifier = { factor = 2 has_opinion = { target = FROM value > 50 } } }
+		FROM = { country_event = { id = NSB_soviet_policies_of_collective_security.2 hours = 8 random_hours = 4 } }
+	}
+	option = {
+		name = NSB_soviet_policies_of_collective_security.1.c
+		ai_chance = { base = 10 }
+		FROM = { country_event = { id = NSB_soviet_policies_of_collective_security.3 hours = 8 random_hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.2
+	title = NSB_soviet_policies_of_collective_security.2.t
+	desc = NSB_soviet_policies_of_collective_security.2.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.2.a
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+			give_guarantee = FROM
+			add_opinion_modifier = { target = FROM modifier = RUE_policies_of_collective_security_opinion }
+			FROM = {
+				give_guarantee = ROOT
+				add_opinion_modifier = { target = ROOT modifier = RUE_policies_of_collective_security_opinion }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.3
+	title = NSB_soviet_policies_of_collective_security.3.t
+	desc = NSB_soviet_policies_of_collective_security.3.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.3.a
+		add_opinion_modifier = { target = FROM modifier = RUE_rejected_defensive_pact }
+	}
+}
