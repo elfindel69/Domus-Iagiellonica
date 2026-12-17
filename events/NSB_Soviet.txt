@@ -378,7 +378,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_pressured_our_government
+				modifier = RUE_pressured_our_government
 			}
 		}
 	}
@@ -415,11 +415,11 @@ country_event = {
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 1.2
-				SOV = { has_idea = SOV_maksim_litvinov }
+				FROM = { has_idea = RUE_maksim_litvinov }
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 0.8
-				SOV = { has_idea = SOV_vyacheslav_molotov }
+				FROM = { has_idea = RUE_vyacheslav_molotov }
 			}
 			modifier = {
 				factor = 0.5
@@ -443,19 +443,19 @@ country_event = {
 			effect_tooltip = {
 				if = {
 					limit = {
-						ROOT = { controls_state = 463 }
+						ROOT = { owns_state = 463 controls_state = 463 }
 					}
 					transfer_state = 463 #ALASKA
 				}
 				if = {
 					limit = {
-						ROOT = { controls_state = 650 }
+						ROOT = { owns_state = 650 controls_state = 650 }
 					}
 					transfer_state = 650 #ATTU ISLAND
 				}
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_complied_with_our_demands
+					modifier = RUE_complied_with_our_demands
 				}
 			}
 			hidden_effect = {
@@ -475,7 +475,7 @@ country_event = {
 			effect_tooltip = {
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_rejected_our_demands
+					modifier = RUE_rejected_our_demands
 				}
 				create_wargoal = {
 					type = puppet_wargoal_focus
@@ -502,7 +502,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_complied_with_our_demands
+				modifier = RUE_complied_with_our_demands
 			}
 		}
 	}
@@ -512,13 +512,13 @@ country_event = {
 		
 		if = {
 			limit = {
-				FROM = { controls_state = 463 }
+				FROM = { owns_state = 463 controls_state = 463 }
 			}
 			transfer_state = 463 #ALASKA
 		}
 		if = {
 			limit = {
-				FROM = { controls_state = 650 }
+				FROM = { owns_state = 650 controls_state = 650 }
 			}
 			transfer_state = 650 #ATTU ISLAND
 		}
@@ -527,7 +527,7 @@ country_event = {
 			FROM = {
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_pressured_our_government
+					modifier = RUE_pressured_our_government
 				}
 			}
 		}
@@ -547,7 +547,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_rejected_our_demands
+				modifier = RUE_rejected_our_demands
 			}
 		}
 	}
@@ -571,11 +571,11 @@ country_event = {
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 1.2
-				SOV = { has_idea = SOV_vyacheslav_molotov }
+				ROOT = { has_idea = RUE_vyacheslav_molotov }
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 0.8
-				SOV = { has_idea = SOV_maksim_litvinov }
+				ROOT = { has_idea = RUE_maksim_litvinov }
 			}
 			modifier = {
 				factor = 0.5
@@ -1133,7 +1133,7 @@ country_event = {
 						FROM = {
 							has_government = monarchist
 						}
-						neutrality > 0.5
+						monarchist > 0.5
 					}
 				}
 			}
@@ -1166,8 +1166,8 @@ country_event = {
 				factor = 1.5
 				OR = {
 					FROM = {
-						original_tag = SOV
-						has_idea = SOV_vyacheslav_molotov
+						original_tag = RUE
+						has_idea = RUE_vyacheslav_molotov
 					}
 					FROM = { ITA_has_foreign_affairs_or_nice_guy_hired = yes }
 				}
