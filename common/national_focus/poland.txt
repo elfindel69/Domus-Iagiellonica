@@ -2556,7 +2556,7 @@ focus_tree = {
 		id = POL_prepare_for_the_next_war
 		icon = GFX_goal_generic_build_tank
 		
-		x = 50
+		x = 52
 		y = 0
 		cost = 5
 
@@ -2634,7 +2634,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		prerequisite = { focus = POL_standardisation_of_equipment }
 		
-		x = -3
+		x = 0
 		y = 1
 		relative_position_id = POL_standardisation_of_equipment
 		cost = 10
