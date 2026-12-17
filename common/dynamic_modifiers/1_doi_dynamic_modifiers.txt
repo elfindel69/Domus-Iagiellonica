@@ -157,10 +157,10 @@ RUE_second_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT
 	icon = GFX_idea_SOV_second_five_year_plan
 
 	#INITIAL
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.15
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.05
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.05
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.15
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.05
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0.05
 }
 
 RUE_third_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT - Basic
@@ -169,16 +169,16 @@ RUE_third_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT - Basic
 	icon = GFX_idea_SOV_third_five_year_plan
 
 	#PREVIOUS -> Third Five Year Plan
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.05
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.1
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0.05
 
 	#INITIAL
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
 }
 
 RUE_third_five_year_plan_civilian_dynamic_modifier = { #NATIONAL SPIRIT - Civilian
@@ -187,19 +187,19 @@ RUE_third_five_year_plan_civilian_dynamic_modifier = { #NATIONAL SPIRIT - Civili
 	icon = GFX_idea_SOV_third_five_year_plan_civilian
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.08
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.08
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0.1
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
-	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	line_change_production_efficiency_factor = RUE_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 }
 
 RUE_third_five_year_plan_military_dynamic_modifier = { #NATIONAL SPIRIT - Military
@@ -208,22 +208,22 @@ RUE_third_five_year_plan_military_dynamic_modifier = { #NATIONAL SPIRIT - Milita
 	icon = GFX_idea_SOV_third_five_year_plan_military
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.1
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#INITIAL -> Shift to Armaments Production
-	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
+	production_speed_arms_factory_factor = RUE_fyp_production_speed_arms_factory_factor #0.10
 
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
-	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	production_factory_start_efficiency_factor = RUE_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 }
 
 RUE_fourth_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT
@@ -232,23 +232,23 @@ RUE_fourth_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT
 	icon = GFX_idea_SOV_fourth_five_year_plan
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #0
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.1 (0.2 with Civilian focus)
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.06/0.08 (and turned into 0.2/0.12 in this NS)
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #0
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.1 (0.2 with Civilian focus)
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.06/0.08 (and turned into 0.2/0.12 in this NS)
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 
 	#OPTIONAL IMPROVEMENTS
-	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10 -> Shift to Armaments Production
-	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
-	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	production_speed_arms_factory_factor = RUE_fyp_production_speed_arms_factory_factor #0.10 -> Shift to Armaments Production
+	line_change_production_efficiency_factor = RUE_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+	production_factory_start_efficiency_factor = RUE_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 
 	#INITIAL -> Fourth Five Year Plan
-	industry_repair_factor = SOV_fyp_industry_repair_factor #0.1
+	industry_repair_factor = RUE_fyp_industry_repair_factor #0.1
 }
 
 #Second Five Year Plan does not need an alternative
@@ -259,16 +259,16 @@ RUE_third_five_year_plan_dynamic_modifier_alt = { #NATIONAL SPIRIT - Basic
 	icon = GFX_idea_SOV_third_five_year_plan
 
 	#PREVIOUS -> Third Five Year Plan
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.05
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.1
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0.05
 
 	#INITIAL
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
 }
 
 RUE_third_five_year_plan_civilian_dynamic_modifier_alt = { #NATIONAL SPIRIT - Civilian
@@ -277,19 +277,19 @@ RUE_third_five_year_plan_civilian_dynamic_modifier_alt = { #NATIONAL SPIRIT - Ci
 	icon = GFX_idea_SOV_third_five_year_plan_civilian
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.008
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.008
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0.1
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
-	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	line_change_production_efficiency_factor = RUE_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 }
 
 RUE_third_five_year_plan_military_dynamic_modifier_alt = { #NATIONAL SPIRIT - Military
@@ -298,22 +298,22 @@ RUE_third_five_year_plan_military_dynamic_modifier_alt = { #NATIONAL SPIRIT - Mi
 	icon = GFX_idea_SOV_third_five_year_plan_military
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.1
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 	
 	#INITIAL -> Shift to Armaments Production
-	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
+	production_speed_arms_factory_factor = RUE_fyp_production_speed_arms_factory_factor #0.10
 
 	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
-	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	local_resources_factor = RUE_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	production_factory_start_efficiency_factor = RUE_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 }
 
 RUE_fourth_five_year_plan_dynamic_modifier_alt = { #NATIONAL SPIRIT
@@ -322,23 +322,23 @@ RUE_fourth_five_year_plan_dynamic_modifier_alt = { #NATIONAL SPIRIT
 	icon = GFX_idea_SOV_fourth_five_year_plan
 
 	#PREVIOUS
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #0
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.1 (0.2 with Civilian focus)
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.06/0.08 (and turned into 0.2/0.12 in this NS)
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	production_factory_efficiency_gain_factor = RUE_fyp_production_factory_efficiency_gain_factor #0
+	production_factory_max_efficiency_factor = RUE_fyp_production_factory_max_efficiency_factor #0.1 (0.2 with Civilian focus)
+	consumer_goods_factor = RUE_fyp_consumer_goods_factor #0.06/0.08 (and turned into 0.2/0.12 in this NS)
+	production_speed_industrial_complex_factor = RUE_fyp_production_speed_industrial_complex_factor #0
+	industrial_concern_cost_factor = RUE_fyp_industrial_concern_cost_factor #-0.15
 
 	#OPTIONAL IMPROVEMENTS
-	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10 -> Shift to Armaments Production
-	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
-	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	production_speed_arms_factory_factor = RUE_fyp_production_speed_arms_factory_factor #0.10 -> Shift to Armaments Production
+	line_change_production_efficiency_factor = RUE_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+	production_factory_start_efficiency_factor = RUE_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
+	industrial_capacity_factory = RUE_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = RUE_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = RUE_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = RUE_fyp_production_oil_factor #0.05 -> Oil Production
 
 	#INITIAL -> Fourth Five Year Plan
-	industry_repair_factor = SOV_fyp_industry_repair_factor #0.1
+	industry_repair_factor = RUE_fyp_industry_repair_factor #0.1
 }
 
 
