@@ -33,7 +33,7 @@
  gordey_levchenko:0 "Gordey Levchenko"
  RUE_arseniy_golovko:0 "Arseniy Golovko"
 
- RUE_soviet_railways:0 "Soviet Railways"
+ RUE_soviet_railways:0 "Russian Imperial Railways"
  RUE_understaffed_bureaucracy:0 "Understaffed Bureaucracy"
  RUE_understaffed_bureaucracy_desc:1 "The NKVD discovered evidence of a large scale conspiracy inside the civilian administration and several bureaucratss have been removed from post."
 
@@ -236,3 +236,5 @@
  trait_RUE_foreign_military_advisor_desc:0 "Time spent abroad is an oppoortunity to study tactics we may one day find ourselves pitted against."
  trait_RUE_monarchist_sympathizer_desc:0 "Sympathies for the old ways can lie deep. Often alongside resentment."
  trait_RUE_determined_desc:0 "The tenacity of certain individuals is quite beyond what others consider reasonable."
+ RUE_tsaritsyn_tractor_factory:0 "Tsaritsyn Tractor Factory"
+ RUE_petrograd_polytechnical_institute:0 "Petrograd Polytechnical Institute"
