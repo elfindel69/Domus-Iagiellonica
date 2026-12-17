@@ -568,6 +568,7 @@ RUE_template_design_2 = {
 		id = infantry
 		value = 10
 	}
+	abort_when_not_enabled = yes
 }
 
 RUE_pp_spending = {
@@ -718,6 +719,7 @@ RUE_naval_role_ratios_historical = {
 		id = naval_mine_layer
 		value = 80
 	}
+	abort_when_not_enabled = yes
 }
 
 
@@ -757,6 +759,7 @@ RUE_home_land_is_safe = {
 		type = garrison
 		value = -25
 	}
+	abort_when_not_enabled = yes
 }
 
 RUE_the_nkvd_is_all_the_intel_we_need = {
@@ -825,6 +828,7 @@ RUE_dont_send_lend_lease_that_early_to_china = {
 		id = CHI
 		value = -999
 	}
+	abort_when_not_enabled = yes
 }
 
 RUE_have_some_train_production = {
@@ -1284,6 +1288,7 @@ RUE_dont_do_so_many_naval_invasions_please = {
 		tag = GER
 		value = -50
 	}
+	abort_when_not_enabled = yes
 }
 
 ###########################
