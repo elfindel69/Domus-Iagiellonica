@@ -19,10 +19,65 @@ RUE_is_chinese_tag = {
 		original_tag = SIK
 		original_tag = MAN
 		original_tag = MEN
+		original_tag = KHM
+		original_tag = NXM
+		original_tag = GSM
+		original_tag = XIC
+		original_tag = SND
+		original_tag = GDC
+		original_tag = SIC
+		original_tag = HBC
 	}
 }
 
 RUE_is_free_chinese_tag = {
 	RUE_is_chinese_tag = yes
 	is_subject = no
+}
+
+# Industrial progression: DOI does not currently run the Soviet wartime lock/unlock system.
+RUE_third_five_year_plan_available = {
+	NOT = { has_country_flag = RUE_third_five_year_plan_locked_flag }
+}
+RUE_fourth_five_year_plan_available = {
+	OR = {
+		has_country_flag = RUE_fourth_five_year_plan_available_flag
+		AND = {
+			NOT = { has_country_flag = RUE_third_five_year_plan_locked_flag }
+			OR = {
+				has_completed_focus = RUE_industrial_modernization
+				has_completed_focus = RUE_optimize_production_lines
+			}
+		}
+	}
+}
+RUE_is_valid_academy_of_sciences_target = {
+	NOT = { original_tag = RUE }
+	OR = {
+		is_subject_of = RUE
+		is_in_faction_with = RUE
+	}
+}
+RUE_is_industrial_relocation_destiny_state = {
+	OR = {
+		state = 573
+		state = 653
+		state = 651
+		state = 572
+		state = 582
+		state = 398
+		state = 652
+	}
+}
+RUE_is_valid_collective_security_target = {
+	has_capitulated = no
+	NOT = { original_tag = RUE }
+	NOT = { has_government = fascism }
+	NOT = { has_war_with = ROOT }
+}
+RUE_is_valid_subject = {
+	OR = {
+		is_subject = no
+		is_subject_of = ROOT
+	}
 }
