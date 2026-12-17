@@ -356,7 +356,7 @@ add_ideas = {
 	
 	#DESIGNERS AND LAWS
 	add_ideas = {
-		stalingrad_tractor_factory
+		RUE_tsaritsyn_tractor_factory
 		#laws
 		war_economy
 		extensive_conscription
