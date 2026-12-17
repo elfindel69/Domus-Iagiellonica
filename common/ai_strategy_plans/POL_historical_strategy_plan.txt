@@ -52,14 +52,15 @@ POL_historical_plan = {
 		POL_defend_the_homeland
 		#1940
 		POL_air_base_expansion
-		POL_fighter_modernisation
+		POL_air_command_reorganisation
 		POL_air_innovations
-		POL_heavy_fighter_concept
-		POL_naval_bomber_experiments
-		#1941
-		POL_medium_bomber_focus
+		POL_fighter_cas_specialisation
+		POL_fighter_modernisation
 		POL_light_bomber_focus
-		POL_air_modernisations_programme		
+		POL_heavy_fighter_concept
+		POL_pzl_p50_jastrzab
+		POL_pzl_p46_sum
+		POL_air_modernisations_programme
 		POL_develop_polish_ship_building
 		POL_study_foreign_built_ships
 		#1942

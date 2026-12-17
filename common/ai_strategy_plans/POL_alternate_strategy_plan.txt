@@ -50,15 +50,16 @@ POL_communist_plan = {
 		POL_coordinate_the_attack
 		POL_experienced_general_staff
 		POL_air_base_expansion
-		#1941
-		POL_fighter_modernisation
+		POL_air_command_reorganisation
 		POL_air_innovations
-		POL_heavy_fighter_concept
-		POL_naval_bomber_experiments
+		POL_bomber_specialisation
 		POL_medium_bomber_focus
-		#1942
-		POL_light_bomber_focus
-		POL_air_modernisations_programme		
+		POL_heavy_bomber_focus
+		POL_naval_bomber_experiments
+		POL_pzl_p37_los
+		POL_pzl_p49_mis
+		POL_lew_morski_naval_bomber
+		POL_air_modernisations_programme
 		POL_develop_polish_ship_building
 		POL_study_foreign_built_ships
 		POL_a_cruiser_navy
@@ -154,16 +155,18 @@ POL_fascist_plan = {
 		POL_modernise_the_reserve_cavalry
 		POL_armoured_reserve
 		POL_rapid_response_logistics
+		POL_10tp_cruiser_tank
+		POL_14tp_assault_tank
 		POL_air_base_expansion
-		#1941
-		POL_fighter_modernisation
+		POL_air_command_reorganisation
 		POL_air_innovations
-		POL_heavy_fighter_concept
-		POL_naval_bomber_experiments
-		POL_medium_bomber_focus
-		#1942
+		POL_fighter_cas_specialisation
+		POL_fighter_modernisation
 		POL_light_bomber_focus
-		POL_air_modernisations_programme		
+		POL_heavy_fighter_concept
+		POL_pzl_p50_jastrzab
+		POL_pzl_p46_sum
+		POL_air_modernisations_programme
 		POL_develop_polish_ship_building
 		POL_study_foreign_built_ships
 		POL_a_cruiser_navy
