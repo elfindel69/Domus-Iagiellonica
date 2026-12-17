@@ -35,19 +35,15 @@ POL_historical_plan = {
 	
 		#1938
 		POL_polish_militarism
-		POL_prepare_for_the_next_war
-		POL_new_military_academy
 		#1939
-		POL_standardisation_of_equipment
-		POL_army_modernisation
-		POL_modernising_the_cavalry
-		POL_study_foreign_tanks		
 		POL_lessons_of_the_grand_eastern_offensive
 		POL_reform_the_general_staff
 		POL_standardise_commonwealth_equipment
 		POL_prepare_for_modern_war
 		POL_defenders_of_the_commonwealth
 		POL_hold_the_river_lines
+		POL_anti_tank_guns
+		POL_anti_blitz_vehicles
 		POL_fortify_the_commonwealth
 		POL_defend_the_homeland
 		#1940

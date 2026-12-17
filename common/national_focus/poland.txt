@@ -2551,15 +2551,15 @@ focus_tree = {
 	####### ARMY SECTION #######
 	############################
 
-	
+
 	focus = {
 		id = POL_lessons_of_the_grand_eastern_offensive
 		icon = GFX_focus_POL_lessons_of_the_grand_eastern_offensive
-		
+
 		available = { has_idea = POL_victors_of_1918 }
 		x = 53
 		y = 0
-	
+
 		cost = 7
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 10 }
@@ -2871,7 +2871,7 @@ focus_tree = {
 		id = POL_study_foreign_tanks
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = POL_modernising_the_cavalry focus = POL_attract_foreign_motors }
-		
+
 		x = 1
 		y = 1
 		relative_position_id = POL_modernising_the_cavalry
@@ -2898,7 +2898,7 @@ focus_tree = {
 		id = POL_cruiser_tank_experiments
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = POL_study_foreign_tanks }
-		
+
 		x = 0
 		y = 1
 		relative_position_id = POL_study_foreign_tanks
