@@ -2553,122 +2553,13 @@ focus_tree = {
 
 
 	focus = {
-		id = POL_prepare_for_the_next_war
-		icon = GFX_goal_generic_build_tank
-		
-		x = 52
-		y = 0
-		cost = 5
-
-		ai_will_do = {
-			factor = 5
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_doctrine_cost_reduction = {
-				name = POL_prepare_for_the_next_war
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-			#1x 50% cost reduction for one land doctrine research
-		}
-	}
-
-	focus = {
-		id = POL_new_military_academy
-		icon = GFX_focus_generic_military_academy
-		prerequisite = { focus = POL_prepare_for_the_next_war }
-		
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		x = 0
-		y = 1
-		relative_position_id = POL_prepare_for_the_next_war
-		cost = 10
-
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_ideas = {
-				POL_new_military_academy_idea
-			}
-			army_experience = 20
-		}
-	}
-
-	focus = {
-		id = POL_standardisation_of_equipment
-		icon = GFX_goal_generic_small_arms
-		prerequisite = { focus = POL_new_military_academy }
-		available = {
-		}
-		
-		x = 0
-		y = 2
-		relative_position_id = POL_new_military_academy
-		cost = 5
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = {
-				name = POL_standardisation_of_equipment
-				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
-			}
-			army_experience = 10
-		}
-	}
-
-	focus = {
-		id = POL_army_modernisation
-		icon = GFX_goal_generic_army_doctrines
-		prerequisite = { focus = POL_standardisation_of_equipment }
-		
-		x = 0
-		y = 1
-		relative_position_id = POL_standardisation_of_equipment
-		cost = 10
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH } 
-		completion_reward = {
-			add_doctrine_cost_reduction = {
-				name = POL_army_modernisation
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-			add_tech_bonus = {
-				name = POL_army_modernisation
-				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
-			}
-		}
-	}
-
-	focus = {
 		id = POL_lessons_of_the_grand_eastern_offensive
 		icon = GFX_focus_POL_lessons_of_the_grand_eastern_offensive
-		prerequisite = { focus = POL_army_modernisation }
+
 		available = { has_idea = POL_victors_of_1918 }
-		x = 0
-		y = 1
-		relative_position_id = POL_army_modernisation
+		x = 53
+		y = 0
+
 		cost = 7
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 10 }
@@ -2682,7 +2573,7 @@ focus_tree = {
 		id = POL_reform_the_general_staff
 		icon = GFX_focus_POL_reform_the_general_staff
 		prerequisite = { focus = POL_lessons_of_the_grand_eastern_offensive }
-		x = 1
+		x = 0
 		y = 1
 		relative_position_id = POL_lessons_of_the_grand_eastern_offensive
 		cost = 7
@@ -2731,7 +2622,7 @@ focus_tree = {
 		icon = GFX_focus_POL_heirs_of_the_grand_offensive
 		prerequisite = { focus = POL_prepare_for_modern_war }
 		mutually_exclusive = { focus = POL_defenders_of_the_commonwealth focus = POL_mobile_strategic_reserve }
-		x = -6
+		x = -5
 		y = 1
 		relative_position_id = POL_prepare_for_modern_war
 		cost = 10
@@ -2763,7 +2654,7 @@ focus_tree = {
 		id = POL_coordinate_the_attack
 		icon = GFX_focus_POL_coordinate_the_attack
 		prerequisite = { focus = POL_mass_the_artillery }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = POL_mass_the_artillery
 		cost = 7
@@ -2861,7 +2752,7 @@ focus_tree = {
 		icon = GFX_focus_POL_mobile_strategic_reserve
 		prerequisite = { focus = POL_prepare_for_modern_war }
 		mutually_exclusive = { focus = POL_heirs_of_the_grand_offensive focus = POL_defenders_of_the_commonwealth }
-		x = 6
+		x = 5
 		y = 1
 		relative_position_id = POL_prepare_for_modern_war
 		cost = 10
@@ -2909,7 +2800,7 @@ focus_tree = {
 		id = POL_rapid_response_logistics
 		icon = GFX_focus_POL_rapid_response_logistics
 		prerequisite = { focus = POL_armoured_reserve }
-		x = 0
+		x = -2
 		y = 1
 		relative_position_id = POL_armoured_reserve
 		cost = 7
@@ -2924,12 +2815,12 @@ focus_tree = {
 	focus = {
 		id = POL_modernising_the_cavalry
 		icon = GFX_goal_generic_cavalry
-		prerequisite = { focus = POL_army_modernisation }
+		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_attract_foreign_motors }
-		
-		x = -3
+
+		x = 2
 		y = 1
-		relative_position_id = POL_army_modernisation
+		relative_position_id = POL_armoured_reserve
 		cost = 10
 
 		ai_will_do = {
@@ -2951,12 +2842,12 @@ focus_tree = {
 	focus = {
 		id = POL_attract_foreign_motors
 		icon = GFX_goal_generic_cavalry
-		prerequisite = { focus = POL_army_modernisation }
+		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_modernising_the_cavalry }
-		
-		x = -1
+
+		x = 4
 		y = 1
-		relative_position_id = POL_army_modernisation
+		relative_position_id = POL_armoured_reserve
 		cost = 10
 
 		ai_will_do = {
@@ -2980,7 +2871,7 @@ focus_tree = {
 		id = POL_study_foreign_tanks
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = POL_modernising_the_cavalry focus = POL_attract_foreign_motors }
-		
+
 		x = 1
 		y = 1
 		relative_position_id = POL_modernising_the_cavalry
@@ -3007,7 +2898,7 @@ focus_tree = {
 		id = POL_cruiser_tank_experiments
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = POL_study_foreign_tanks }
-		
+
 		x = 0
 		y = 1
 		relative_position_id = POL_study_foreign_tanks
@@ -3033,11 +2924,11 @@ focus_tree = {
 	focus = {
 		id = POL_artillery_modernisation
 		icon = GFX_goal_generic_army_artillery
-		prerequisite = { focus = POL_army_modernisation }
-		
-		x = 3
+		prerequisite = { focus = POL_mass_the_artillery }
+
+		x = 0
 		y = 1
-		relative_position_id = POL_army_modernisation
+		relative_position_id = POL_mass_the_artillery
 		cost = 10
 
 		ai_will_do = {
@@ -3060,11 +2951,11 @@ focus_tree = {
 	focus = {
 		id = POL_anti_tank_guns
 		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = POL_army_modernisation }
-		
-		x = 1
+		prerequisite = { focus = POL_mass_the_artillery focus = POL_hold_the_river_lines }
+
+		x = 3
 		y = 1
-		relative_position_id = POL_army_modernisation
+		relative_position_id = POL_mass_the_artillery
 		cost = 10
 
 		ai_will_do = {
@@ -3087,12 +2978,11 @@ focus_tree = {
 	focus = {
 		id = POL_anti_blitz_vehicles
 		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = POL_study_foreign_tanks }
 		prerequisite = { focus = POL_anti_tank_guns }
-		
-		x = 4
+
+		x = 0
 		y = 1
-		relative_position_id = POL_study_foreign_tanks
+		relative_position_id = POL_anti_tank_guns
 		cost = 10
 
 		ai_will_do = {
@@ -3110,8 +3000,7 @@ focus_tree = {
 		id = POL_adaptive_designs
 		icon = GFX_goal_generic_production2
 		prerequisite = { focus = POL_attract_foreign_motors }
-		prerequisite = { focus = POL_anti_tank_guns }
-		
+
 		x = 1
 		y = 1
 		relative_position_id = POL_attract_foreign_motors
@@ -3170,11 +3059,11 @@ focus_tree = {
 	focus = {
 		id = POL_10tp_cruiser_tank
 		icon = GFX_focus_POL_10tp_cruiser_tank
-		prerequisite = { focus = POL_armoured_reserve }
+		prerequisite = { focus = POL_cruiser_tank_experiments }
 		available = { date > 1938.1.1 }
-		x = 1
+		x = 0
 		y = 1
-		relative_position_id = POL_armoured_reserve
+		relative_position_id = POL_cruiser_tank_experiments
 		cost = 7
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		ai_will_do = { factor = 10 }
@@ -3211,7 +3100,7 @@ focus_tree = {
 		icon = GFX_focus_POL_air_base_expansion
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		
-		x = 68
+		x = 72
 		y = 0
 		cost = 10
 
@@ -3395,7 +3284,7 @@ focus_tree = {
 		icon = GFX_focus_POL_naval_bomber_experiments
 		prerequisite = { focus = POL_bomber_specialisation }
 		
-		x = 2
+		x = 3
 		y = 1
 		relative_position_id = POL_bomber_specialisation
 		cost = 10
@@ -3605,7 +3494,7 @@ focus_tree = {
 	focus = {
 		id = POL_develop_polish_ship_building
 		icon = GFX_focus_POL_develop_polish_shipbuilding
-		x =60
+		x = 64
 		y = 0
 		cost = 10
 
@@ -4165,7 +4054,7 @@ focus_tree = {
 		id = POL_reform_of_the_diplomacy
 		icon = GFX_focus_generic_treaty
 		
-		x = 72
+		x = 81
 		y = 0
 		cost = 5
 
@@ -4775,7 +4664,7 @@ focus_tree = {
 			}
 		}
 		allow_branch = { has_dlc = "Man the Guns" }
-		x = 85
+		x = 94
 		y = 0
 		
 		

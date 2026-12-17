@@ -31,22 +31,19 @@ POL_communist_plan = {
 		POL_authoritarianism
 		POL_go_left
 		#1939
-		POL_prepare_for_the_next_war
-		POL_new_military_academy
 		
 		POL_seek_accommodation_with_USSR
 		POL_polish_militarism
 		#1940
-		POL_standardisation_of_equipment
-		POL_army_modernisation
-		POL_modernising_the_cavalry
-		POL_study_foreign_tanks		
 		POL_lessons_of_the_grand_eastern_offensive
 		POL_reform_the_general_staff
 		POL_standardise_commonwealth_equipment
 		POL_prepare_for_modern_war
 		POL_heirs_of_the_grand_offensive
 		POL_mass_the_artillery
+		POL_artillery_modernisation
+		POL_anti_tank_guns
+		POL_anti_blitz_vehicles
 		POL_coordinate_the_attack
 		POL_experienced_general_staff
 		POL_air_base_expansion
@@ -138,15 +135,9 @@ POL_fascist_plan = {
 		POL_go_right
 		
 		#1939
-		POL_prepare_for_the_next_war
-		POL_new_military_academy
 		POL_seek_accommodation_with_germany
 		POL_polish_militarism
 		#1940
-		POL_standardisation_of_equipment
-		POL_army_modernisation
-		POL_modernising_the_cavalry
-		POL_study_foreign_tanks		
 		POL_lessons_of_the_grand_eastern_offensive
 		POL_reform_the_general_staff
 		POL_standardise_commonwealth_equipment
@@ -154,6 +145,9 @@ POL_fascist_plan = {
 		POL_mobile_strategic_reserve
 		POL_modernise_the_reserve_cavalry
 		POL_armoured_reserve
+		POL_modernising_the_cavalry
+		POL_study_foreign_tanks
+		POL_cruiser_tank_experiments
 		POL_rapid_response_logistics
 		POL_10tp_cruiser_tank
 		POL_14tp_assault_tank
