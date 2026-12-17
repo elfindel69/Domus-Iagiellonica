@@ -8540,12 +8540,12 @@ focus_tree = {
 				ruling_party = democratic
 				elections_allowed = yes
 			}
-			# if = {
-			# 	limit = {
-			# 		NOT = {has_idea = POL_jan_v}
-			# 	}
-			# 	add_ideas = POL_jan_v
-			# } 
+			promote_character = RUE_aleksandr_kerensky
+			drop_cosmetic_tag = yes
+			remove_ideas = DOI_RUE_subordinated_crown
+			remove_ideas = DOI_RUE_nationalist_republic
+			clr_country_flag = DOI_RUE_crown_retained
+			clr_country_flag = DOI_RUE_republic_proclaimed 
 			
 		}
 	}
@@ -8589,6 +8589,7 @@ focus_tree = {
 		}
 
 		available_if_capitulated = yes
+		available = { has_government = democratic }
 
 		completion_reward = {
 			add_ideas = volunteer_corps_focus
@@ -8608,9 +8609,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-
-		}
+		available = { has_government = democratic }
 		
 		bypass = {
 
@@ -8645,9 +8644,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-
-		}
+		available = { has_government = democratic country_exists = USA NOT = { has_war_with = USA } }
 		
 		bypass = {
 
@@ -8685,7 +8682,9 @@ focus_tree = {
 		}
 
 		available = {
-			UKR = {exists = yes}
+			has_government = democratic
+			country_exists = UKR
+			NOT = { has_war_with = UKR }
 		}
 		
 		bypass = {
@@ -8727,6 +8726,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = democratic
 			any_owned_state = {
 				is_core_of = ROOT
 				infrastructure < 3
@@ -8747,53 +8747,53 @@ focus_tree = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			
 		}
@@ -8817,9 +8817,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-			
-		}
+		available = { has_government = democratic }
 		
 		bypass = {
 
@@ -8873,6 +8871,7 @@ focus_tree = {
 			focus = RUE_form_the_military_industry
 		}
 		available = {
+			has_government = democratic
 			if = {
 				limit = { amount_research_slots > 3 }
 				num_of_factories > 75
