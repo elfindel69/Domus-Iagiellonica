@@ -30,4 +30,15 @@ leader_traits = {
 		stability_factor = 0.05
 		political_power_factor = 0.05
 	}
+	DOI_RUE_hero_of_the_white_victory = {
+		random = no
+		stability_factor = 0.05
+		war_support_factor = 0.05
+		army_org_factor = 0.05
+	}
+	DOI_RUE_architect_of_reconstruction = {
+		random = no
+		production_speed_industrial_complex_factor = 0.05
+		political_power_factor = 0.05
+	}
 }
