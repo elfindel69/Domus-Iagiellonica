@@ -81,3 +81,12 @@ RUE_is_valid_subject = {
 		is_subject_of = ROOT
 	}
 }
+
+RUE_is_threated_by_japan = {
+	NOT = { is_in_faction_with = ROOT }
+	OR = {
+		tag = JAP
+		is_in_faction_with = JAP
+		is_subject_of = JAP
+	}
+}
