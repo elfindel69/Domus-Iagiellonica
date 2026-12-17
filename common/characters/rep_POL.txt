@@ -31,7 +31,7 @@ characters = {
 			slot = political_advisor 
 			idea_token = POL_ignacy_moscicki 
 			available = { 
-				NOT = {has_government = "neutrality" } 
+				NOT = {has_government = neutrality } 
 			}
 			allowed = { 
 				original_tag = POL 
