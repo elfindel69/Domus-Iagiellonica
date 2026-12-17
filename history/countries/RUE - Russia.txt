@@ -341,6 +341,74 @@ set_variable = { RUE_fyp_production_oil_factor = 0 }
 set_variable = { RUE_fyp_industry_repair_factor = 0.1 }
 add_dynamic_modifier = { modifier = RUE_second_five_year_plan_dynamic_modifier }
 
+# DOI operational modifier variables: neutral baseline pending balance pass.
+set_variable = { RUE_aluminium_bonus = 0 }
+set_variable = { RUE_tungsten_bonus = 0 }
+set_variable = { RUE_steel_bonus = 0 }
+set_variable = { RUE_chromium_bonus = 0 }
+set_variable = { RUE_academy_of_sciences_research_speed_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_accidents_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_ace_generation_chance_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_night_penalty = 0 }
+set_variable = { RUE_soviet_airforce_air_weather_penalty = 0 }
+set_variable = { RUE_soviet_airforce_air_wing_xp_loss_when_killed_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_mission_xp_gain_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_training_xp_gain_factor = 0 }
+set_variable = { RUE_soviet_airforce_aircraft_manufacturer_cost_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_range_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_fuel_consumption_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_agility_factor = 0 }
+set_variable = { RUE_soviet_airforce_air_strategic_bomber_night_penalty = 0 }
+set_variable = { RUE_soviet_airforce_air_cas_present_factor = 0 }
+set_variable = { RUE_soviet_airforce_strategic_bomb_visibility = 0 }
+set_variable = { RUE_soviet_airforce_air_mission_efficiency = 0 }
+set_variable = { RUE_soviet_airforce_air_nav_efficiency = 0 }
+set_variable = { RUE_red_fleet_navy_refit_ic_cost = 0 }
+set_variable = { RUE_red_fleet_repair_speed_factor = 0 }
+set_variable = { RUE_red_fleet_naval_coordination = 0 }
+set_variable = { RUE_red_fleet_navy_visibility = 0 }
+set_variable = { RUE_red_fleet_positioning = 0 }
+set_variable = { RUE_red_fleet_screening_efficiency = 0 }
+set_variable = { RUE_red_fleet_naval_invasion_capacity = 0 }
+set_variable = { RUE_red_fleet_invasion_preparation = 0 }
+set_variable = { RUE_red_fleet_special_forces_cap = 0 }
+set_variable = { RUE_defense_industry_conversion_cost_civ_to_mil_factor = 0 }
+set_variable = { RUE_defense_industry_production_factory_max_efficiency_factor = 0 }
+set_variable = { RUE_defense_industry_production_factory_efficiency_gain_factor = 0 }
+set_variable = { RUE_defense_industry_line_change_production_efficiency_factor = 0 }
+set_variable = { RUE_defense_industry_tank_manufacturer_cost_factor = 0 }
+set_variable = { RUE_defense_industry_land_equipment_upgrade_xp_cost = 0 }
+set_variable = { RUE_defense_industry_materiel_manufacturer_cost_factor = 0 }
+set_variable = { RUE_defense_industry_breakthrough_factor = 0 }
+set_variable = { RUE_defense_industry_army_artillery_defence_factor = 0 }
+set_variable = { RUE_defense_industry_production_speed_coastal_bunker_factor = 0 }
+set_variable = { RUE_defense_industry_production_speed_bunker_factor = 0 }
+set_variable = { RUE_defense_industry_max_dig_in_factor = 0 }
+set_variable = { RUE_the_red_army_mobilization_laws_cost_factor = 0 }
+set_variable = { RUE_the_red_army_army_org_factor = 0 }
+set_variable = { RUE_the_red_army_experience_gain_army_factor = 0 }
+set_variable = { RUE_the_red_army_experience_loss_factor = 0 }
+set_variable = { RUE_the_red_army_mobilization_speed = 0 }
+set_variable = { RUE_the_red_army_conscription_factor = 0 }
+set_variable = { RUE_the_red_army_modifier_army_sub_unit_cavalry_speed_factor = 0 }
+set_variable = { RUE_the_red_army_cavalry_attack_factor = 0 }
+set_variable = { RUE_the_red_army_training_time_factor = 0 }
+set_variable = { RUE_the_red_army_heat_attrition_factor = 0 }
+set_variable = { RUE_the_red_army_winter_attrition_factor = 0 }
+set_variable = { RUE_the_red_army_acclimatization_cold_climate_gain_factor = 0 }
+set_variable = { RUE_the_red_army_acclimatization_hot_climate_gain_factor = 0 }
+set_variable = { RUE_the_red_army_terrain_penalty_reduction = 0 }
+set_variable = { RUE_the_red_army_unit_infantry_design_cost_factor = 0 }
+set_variable = { RUE_the_red_army_unit_artillery_brigade_design_cost_factor = 0 }
+set_variable = { RUE_the_red_army_army_org_regain = 0 }
+set_variable = { RUE_the_red_army_special_forces_cap = 0 }
+set_variable = { RUE_the_red_army_land_doctrine_cost_factor = 0 }
+set_variable = { RUE_the_red_army_cas_damage_reduction = 0 }
+set_variable = { RUE_the_red_army_max_dig_in = 0 }
+set_variable = { RUE_the_red_army_dig_in_speed_factor = 0 }
+set_variable = { RUE_the_red_army_operative_slot = 0 }
+set_variable = { RUE_the_red_army_max_command_power_mult = 0 }
+
 set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
 add_ideas = {	
