@@ -7735,18 +7735,12 @@ focus_tree = {
 		relative_position_id = RUE_the_fate_of_the_royal_family
 		cost = 5
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_socialism_in_one_country_ns_tt
-
 			add_political_power = 25
-
-			
 		}
 	}
 
@@ -7759,11 +7753,9 @@ focus_tree = {
 		relative_position_id = RUE_socialism_in_one_country
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA FOCUS_FILTER_STABILITY}
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
 			
@@ -7784,18 +7776,12 @@ focus_tree = {
 		relative_position_id = RUE_communist_science
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_secure_the_administration_ns_tt
-
 			add_political_power = 50
-
-			
 		}
 	}
 
@@ -7809,14 +7795,11 @@ focus_tree = {
 		relative_position_id = RUE_secure_the_administration
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_the_collectivization_process_ns_tt
 
 			add_stability = -0.05
 			add_war_support = -0.05
@@ -7941,18 +7924,12 @@ focus_tree = {
 		relative_position_id = RUE_the_stalin_constitution
 		cost = 5
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_organization_centralization_discipline_ns_tt
-
 			add_political_power = 50
-
-			
 		}
 	}
 
@@ -7965,9 +7942,7 @@ focus_tree = {
 		relative_position_id = RUE_the_collectivization_process
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 
@@ -8031,7 +8006,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUE_stalins_cult_of_personality
-		icon = GFX_focus_SOV_stalins_cult_of_personality
+		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = RUE_organization_centralization_discipline }
 		x = 0
 		y = 1
@@ -8100,7 +8075,7 @@ focus_tree = {
 						}
 					}
 					create_equipment_variant = {
-						name = "IS-2"
+						name = "Heavy Tank Model 1943"
 						type = heavy_tank_chassis_3
 						parent_version = 0
 						modules = {
@@ -8128,7 +8103,7 @@ focus_tree = {
 						}
 					}
 					create_equipment_variant = {
-						name = "IS-2"
+						name = "Heavy Tank Model 1943"
 						type = heavy_tank_chassis_3
 						parent_version = 0
 						modules = {
@@ -8163,15 +8138,13 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_the_faithful_servant_of_lenin }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT}
 
 		completion_reward = {
 			add_war_support = 0.05
-			add_country_leader_trait = stalin_inheritor_of_lenin
+			add_country_leader_trait = DOI_RUE_revolutionary_vanguard
 		}
 	}
 
@@ -8184,24 +8157,12 @@ focus_tree = {
 		relative_position_id = RUE_inheritor_of_the_mantle_of_lenin
 		cost = 10
 		
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			#Academies of Sciences decisions are 50% cheaper
-			divide_variable = { SOV_national_academy_of_sciences_construction_cost = 2 }
-			custom_effect_tooltip = SOV_brilliant_genius_academies_of_sciences_tt
-
-			
-			
-				swap_ruler_traits = {
-					remove = stalin_inheritor_of_lenin
-					add = stalin_inheritor_of_lenin_genius
-				}
-			
+			add_country_leader_trait = DOI_RUE_socialist_science
 		}
 	}
 
@@ -8216,15 +8177,13 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_inheritor_of_the_mantle_of_lenin }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			add_stability = 0.1
-			add_country_leader_trait = stalin_servant_of_lenin
+			add_stability = 0.10
+			add_country_leader_trait = DOI_RUE_economic_reformer
 		}
 	}
 
@@ -8237,22 +8196,12 @@ focus_tree = {
 		relative_position_id = RUE_the_faithful_servant_of_lenin
 		cost = 10
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_ban_excessive_hero_worship_dec_cost_tt
-			SOV_foreign_politics_decision_cost_reduction_effect = yes
-
-			
-			swap_ruler_traits = {
-				remove = stalin_servant_of_lenin
-				add = stalin_servant_of_lenin_worship
-			}
-			
+			add_country_leader_trait = DOI_RUE_collective_leadership
 		}
 	}
 
@@ -8265,59 +8214,13 @@ focus_tree = {
 		relative_position_id = RUE_inheritor_of_the_mantle_of_lenin
 		cost = 5
 		
-		available = {
-		
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
 			add_political_power = 50
-
-			#Swap Stalin's Trait
-			if = { #INHERITOR BRANCH
-				limit = {
-					has_completed_focus = RUE_inheritor_of_the_mantle_of_lenin
-				}
-				if = {
-					limit = {
-						has_completed_focus = RUE_brilliant_genius
-					}
-					swap_ruler_traits = {
-						remove = stalin_inheritor_of_lenin_genius
-						add = stalin_inheritor_of_lenin_final
-					}
-				}
-				else = {
-					swap_ruler_traits = {
-						remove = stalin_inheritor_of_lenin
-						add = stalin_inheritor_of_lenin_leader
-					}
-				}
-			}
-			else_if = { #SERVANT BRANCH
-				limit = {
-					has_completed_focus = RUE_the_faithful_servant_of_lenin
-				}
-				if = {
-					limit = {
-						has_completed_focus = RUE_ban_excessive_hero_worship
-					}
-					swap_ruler_traits = {
-						remove = stalin_servant_of_lenin_worship
-						add = stalin_servant_of_lenin_final
-					}
-				}
-				else = {
-					swap_ruler_traits = {
-						remove = stalin_servant_of_lenin
-						add = stalin_servant_of_lenin_leader
-					}
-				}
-			}
-			else = {
-				custom_effect_tooltip = RUE_leader_of_the_party_and_the_people_trait_tt
-			}
+			add_stability = 0.05
 		}
 	}
 
@@ -8333,24 +8236,12 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_architect_of_communism }
 		
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 
 		completion_reward = {
-			add_country_leader_trait = stalin_great_commander
-			add_field_marshal_role = {
-				character = "SOV_iosif_stalin"
-				traits={ old_guard politically_connected media_personality harsh_leader }
-				skill=3
-				attack_skill=1
-				defense_skill=3
-				planning_skill=3
-				logistics_skill=3
-				legacy_id=0
-			}
+			add_country_leader_trait = DOI_RUE_defender_of_revolution
 		}
 	}
 
@@ -8366,40 +8257,30 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_great_commander }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			add_country_leader_trait = stalin_architect_of_communism
+			add_country_leader_trait = DOI_RUE_architect_of_socialism
 		}
 	}
 
 	focus = {
 		id = RUE_father_of_nations
-		icon = GFX_focus_SOV_father_of_nations
+		icon = GFX_focus_generic_join_comintern
 		prerequisite = { focus = RUE_great_commander focus = RUE_architect_of_communism }
 		x = 1
 		y = 1
 		relative_position_id = RUE_great_commander
 		cost = 10
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			swap_ruler_traits = {
-				remove = stalin_heart_of_steel
-				add = stalin_father_of_nations
-			}
-			hidden_effect = {
-				play_song = "comintern_war_1"
-			}
+			add_country_leader_trait = DOI_RUE_socialist_union
 		}
 	}
 
