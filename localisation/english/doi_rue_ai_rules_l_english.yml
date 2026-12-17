@@ -1,0 +1,12 @@
+﻿l_english:
+ DOI_RUE_RULE_MONARCHIST:0 "Romanov Constitutional Monarchy"
+ DOI_RUE_RULE_MONARCHIST_DESC:0 "Follow Michael II and preserve the constitutional monarchy."
+ DOI_RUE_RULE_NEUTRALITY:0 "Wrangel's Government"
+ DOI_RUE_RULE_NEUTRALITY_DESC:0 "Follow Pyotr Wrangel and strengthen executive authority."
+ DOI_RUE_RULE_DEMOCRATIC:0 "Russian Federation"
+ DOI_RUE_RULE_DEMOCRATIC_DESC:0 "Follow Alexander Kerensky and establish the federation."
+ DOI_RUE_RULE_COMMUNIST:0 "Bukharin's RSFSR"
+ DOI_RUE_RULE_COMMUNIST_DESC:0 "Follow Nikolai Bukharin and establish the RSFSR."
+ DOI_RUE_RULE_FASCIST:0 "Rodzaevsky's Government"
+ DOI_RUE_RULE_FASCIST_DESC:0 "Follow Konstantin Rodzaevsky and the nationalist branch."
+ DOI_RUE_RULE_RANDOM_DESC:0 "Allow Russia to choose its focuses without a fixed political strategy plan."
