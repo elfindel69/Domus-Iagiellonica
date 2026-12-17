@@ -2654,7 +2654,7 @@ focus_tree = {
 		id = POL_coordinate_the_attack
 		icon = GFX_focus_POL_coordinate_the_attack
 		prerequisite = { focus = POL_mass_the_artillery }
-		x = 2
+		x = 1
 		y = 1
 		relative_position_id = POL_mass_the_artillery
 		cost = 7
@@ -2800,7 +2800,7 @@ focus_tree = {
 		id = POL_rapid_response_logistics
 		icon = GFX_focus_POL_rapid_response_logistics
 		prerequisite = { focus = POL_armoured_reserve }
-		x = -2
+		x = -1
 		y = 1
 		relative_position_id = POL_armoured_reserve
 		cost = 7
@@ -2818,7 +2818,7 @@ focus_tree = {
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_attract_foreign_motors }
 		
-		x = 2
+		x = 1
 		y = 1
 		relative_position_id = POL_armoured_reserve
 		cost = 10
@@ -2845,7 +2845,7 @@ focus_tree = {
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_modernising_the_cavalry }
 		
-		x = 4
+		x = 3
 		y = 1
 		relative_position_id = POL_armoured_reserve
 		cost = 10
@@ -2926,7 +2926,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_artillery
 		prerequisite = { focus = POL_mass_the_artillery }
 		
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = POL_mass_the_artillery
 		cost = 10
@@ -2951,9 +2951,8 @@ focus_tree = {
 	focus = {
 		id = POL_anti_tank_guns
 		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = POL_mass_the_artillery }
-		
-		x = -2
+		prerequisite = { focus = POL_mass_the_artillery focus = POL_hold_the_river_lines}
+		x = 3
 		y = 1
 		relative_position_id = POL_mass_the_artillery
 		cost = 10
