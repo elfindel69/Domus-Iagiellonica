@@ -18,8 +18,8 @@
  POL_fill_the_railways_gaps_desc:0 "The market remains divided wherever rails end at old administrative boundaries. New links will carry raw materials and manufactured goods between the industrial core and the east."
  POL_national_defence_fund:0 "National Defence Fund"
  POL_national_defence_fund_desc:0 "A connected economy can direct investment toward national defence without neglecting the civilian and regional foundations of the Commonwealth."
- POL_national_defence_fund_idea:0 "National Defence Fund"
- POL_national_defence_fund_idea_desc:0 "A dedicated fund supports the Commonwealth's arms factories and strengthens public resolve."
+ DOI_POL_national_defence_fund_idea:0 "National Defence Fund"
+ DOI_POL_national_defence_fund_idea_desc:0 "A dedicated fund supports the Commonwealth's arms factories and strengthens public resolve."
  POL_revive_economy_idea:0 "Economic Recovery Programme"
  POL_revive_economy_idea_desc:0 "A four-year programme to rebuild the Commonwealth's industry and infrastructure."
 
