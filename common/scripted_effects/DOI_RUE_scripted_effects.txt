@@ -2,17 +2,17 @@
 RUE_replace_industrial_designer = {
 	custom_effect_tooltip = RUE_industrial_concern_upgrade_tt
 	if = {
-		limit = { has_idea = stalingrad_tractor_factory }
+		limit = { has_idea = RUE_tsaritsyn_tractor_factory }
 		swap_ideas = {
-			remove_idea = stalingrad_tractor_factory
-			add_idea = stalingrad_tractor_factory_improved
+			remove_idea = RUE_tsaritsyn_tractor_factory
+			add_idea = RUE_tsaritsyn_tractor_factory_improved
 		}
 	}
 	else_if = {
-		limit = { has_idea = leningrad_politechnical_institute }
+		limit = { has_idea = RUE_petrograd_polytechnical_institute }
 		swap_ideas = {
-			remove_idea = leningrad_politechnical_institute
-			add_idea = leningrad_politechnical_institute_improved
+			remove_idea = RUE_petrograd_polytechnical_institute
+			add_idea = RUE_petrograd_polytechnical_institute_improved
 		}
 	}
 	else_if = {
