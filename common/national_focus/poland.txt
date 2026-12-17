@@ -2752,7 +2752,7 @@ focus_tree = {
 		icon = GFX_focus_POL_mobile_strategic_reserve
 		prerequisite = { focus = POL_prepare_for_modern_war }
 		mutually_exclusive = { focus = POL_heirs_of_the_grand_offensive focus = POL_defenders_of_the_commonwealth }
-		x = 5
+		x = 4
 		y = 1
 		relative_position_id = POL_prepare_for_modern_war
 		cost = 10
