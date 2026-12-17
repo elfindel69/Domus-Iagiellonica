@@ -378,7 +378,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_pressured_our_government
+				modifier = RUE_pressured_our_government
 			}
 		}
 	}
@@ -415,11 +415,11 @@ country_event = {
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 1.2
-				SOV = { has_idea = SOV_maksim_litvinov }
+				FROM = { has_idea = RUE_maksim_litvinov }
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 0.8
-				SOV = { has_idea = SOV_vyacheslav_molotov }
+				FROM = { has_idea = RUE_vyacheslav_molotov }
 			}
 			modifier = {
 				factor = 0.5
@@ -443,19 +443,19 @@ country_event = {
 			effect_tooltip = {
 				if = {
 					limit = {
-						ROOT = { controls_state = 463 }
+						ROOT = { owns_state = 463 controls_state = 463 }
 					}
 					transfer_state = 463 #ALASKA
 				}
 				if = {
 					limit = {
-						ROOT = { controls_state = 650 }
+						ROOT = { owns_state = 650 controls_state = 650 }
 					}
 					transfer_state = 650 #ATTU ISLAND
 				}
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_complied_with_our_demands
+					modifier = RUE_complied_with_our_demands
 				}
 			}
 			hidden_effect = {
@@ -475,7 +475,7 @@ country_event = {
 			effect_tooltip = {
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_rejected_our_demands
+					modifier = RUE_rejected_our_demands
 				}
 				create_wargoal = {
 					type = puppet_wargoal_focus
@@ -502,7 +502,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_complied_with_our_demands
+				modifier = RUE_complied_with_our_demands
 			}
 		}
 	}
@@ -512,13 +512,13 @@ country_event = {
 		
 		if = {
 			limit = {
-				FROM = { controls_state = 463 }
+				FROM = { owns_state = 463 controls_state = 463 }
 			}
 			transfer_state = 463 #ALASKA
 		}
 		if = {
 			limit = {
-				FROM = { controls_state = 650 }
+				FROM = { owns_state = 650 controls_state = 650 }
 			}
 			transfer_state = 650 #ATTU ISLAND
 		}
@@ -527,7 +527,7 @@ country_event = {
 			FROM = {
 				add_opinion_modifier = {
 					target = ROOT
-					modifier = SOV_pressured_our_government
+					modifier = RUE_pressured_our_government
 				}
 			}
 		}
@@ -547,7 +547,7 @@ country_event = {
 		hidden_effect = {
 			add_opinion_modifier = {
 				target = FROM
-				modifier = SOV_rejected_our_demands
+				modifier = RUE_rejected_our_demands
 			}
 		}
 	}
@@ -571,11 +571,11 @@ country_event = {
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 1.2
-				SOV = { has_idea = SOV_vyacheslav_molotov }
+				ROOT = { has_idea = RUE_vyacheslav_molotov }
 			}
 			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 0.8
-				SOV = { has_idea = SOV_maksim_litvinov }
+				ROOT = { has_idea = RUE_maksim_litvinov }
 			}
 			modifier = {
 				factor = 0.5
@@ -1133,7 +1133,7 @@ country_event = {
 						FROM = {
 							has_government = monarchist
 						}
-						neutrality > 0.5
+						monarchist > 0.5
 					}
 				}
 			}
@@ -1166,8 +1166,8 @@ country_event = {
 				factor = 1.5
 				OR = {
 					FROM = {
-						original_tag = SOV
-						has_idea = SOV_vyacheslav_molotov
+						original_tag = RUE
+						has_idea = RUE_vyacheslav_molotov
 					}
 					FROM = { ITA_has_foreign_affairs_or_nice_guy_hired = yes }
 				}
@@ -5730,5 +5730,474 @@ country_event = {
 				set_nationality = GER
 			}
 		}
+	}
+}
+
+# Restored Russian allied assistance events. Existing NSB namespace declared in NSB_Soviet.txt.
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.10
+	title = NSB_soviet_foreign_politics_events.10.t
+	desc = NSB_soviet_foreign_politics_events.10.desc
+	picture = GFX_report_event_china_ledo_road
+
+	is_triggered_only = yes
+			
+	option = { #Ok
+		name = NSB_soviet_foreign_politics_events.10.a
+	
+		ai_chance = { base = 1 }
+
+		#CAPITAL
+		capital_scope = {
+			if = {
+				limit = {
+					infrastructure < 4
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			else_if = {
+				limit = {
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			else_if = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}		
+		}
+
+		#ADDITIONAL RANDOM STATE
+		if = {
+			limit = {
+				any_owned_state = {
+					is_capital = no
+				}
+			}
+			random_owned_state = {
+				limit = {
+					is_capital = no
+				}
+				if = {
+					limit = {
+						infrastructure < 5
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}		
+			}
+		}
+	}
+
+	option = { #Refuse
+		name = NSB_soviet_foreign_politics_events.10.b
+
+		ai_chance = { base = 0 }
+
+		FROM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = RUE_refused_to_follow_our_guidelines
+			}
+		}
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.13 hours = 8 random_hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.11
+	title = NSB_soviet_foreign_politics_events.11.t
+	desc = NSB_soviet_foreign_politics_events.11.desc
+	picture = GFX_report_event_SOV_mongolia_cavalry
+
+	is_triggered_only = yes
+			
+	option = { #Ok
+		name = NSB_soviet_foreign_politics_events.11.a
+	
+		ai_chance = { base = 1 }
+
+		add_timed_idea = { idea = RUE_war_measures_allies days = 1095 }
+	}
+
+	option = { #Refuse
+		name = NSB_soviet_foreign_politics_events.11.b
+		
+		ai_chance = { base = 0 }
+		
+		FROM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = RUE_refused_to_follow_our_guidelines
+			}
+		}
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.13 hours = 8 random_hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.13
+	title = NSB_soviet_foreign_politics_events.13.t
+	desc = NSB_soviet_foreign_politics_events.13.desc
+	picture = GFX_report_event_stalin_meeting
+
+	is_triggered_only = yes
+			
+	option = { #Refuse
+		name = NSB_soviet_foreign_politics_events.13.a
+				
+		effect_tooltip = {
+			add_opinion_modifier = {
+				target = FROM
+				modifier = RUE_refused_to_follow_our_guidelines
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.20
+	title = NSB_soviet_foreign_politics_events.20.t
+	desc = NSB_soviet_foreign_politics_events.20.desc
+	picture = GFX_report_event_spr_spanish_civil_war
+
+	is_triggered_only = yes
+			
+	option = { #Ok
+		name = NSB_soviet_foreign_politics_events.20.a
+		
+		add_timed_idea = {idea = RUE_soviet_advisors_spr days = 1095 }
+		effect_tooltip = {
+			FROM = {
+				add_timed_idea = {idea = RUE_military_advisors_in_spain days = 1095 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.251
+	title = NSB_soviet_foreign_politics_events.251.t
+	desc = NSB_soviet_foreign_politics_events.251.desc
+	picture = GFX_report_event_SOV_tank_column
+
+	is_triggered_only = yes
+			
+	option = { # Nice
+		name = NSB_soviet_foreign_politics_events.251.a
+
+		add_timed_idea = {
+			idea = RUE_preparations_for_soviet_japanese_war_china
+			days = 365
+		}		
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.252
+	title = NSB_soviet_foreign_politics_events.252.t
+	desc = NSB_soviet_foreign_politics_events.252.desc
+	picture = GFX_report_event_soviet_soldiers_tank
+
+	is_triggered_only = yes
+			
+	option = { # Nice
+		name = NSB_soviet_foreign_politics_events.252.a
+
+		add_timed_idea = {
+			idea = RUE_soviet_japanese_reckoning_china
+			days = 180
+		}		
+	}
+}
+
+
+# SOV wants to fortify our border with JAP - Event for MON
+country_event = {
+	id = NSB_soviet_foreign_politics_events.12
+	title = NSB_soviet_foreign_politics_events.12.t
+	desc = NSB_soviet_foreign_politics_events.12.desc
+	picture = GFX_report_event_SOV_mongolia_fortify_border
+
+	is_triggered_only = yes
+			
+	option = { #Ok
+		name = NSB_soviet_foreign_politics_events.12.a
+
+		ai_chance = { base = 1 }
+	
+		RUE_fortify_mongolian_border_effect = yes
+	}
+
+	option = { #Refuse
+		name = NSB_soviet_foreign_politics_events.12.b
+		
+		ai_chance = { base = 0 }
+		
+		FROM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = RUE_refused_to_follow_our_guidelines
+			}
+		}
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.13 hours = 8 random_hours = 4 } }
+	}
+}
+
+
+# DOI bilateral agreements: no automatic third-party commitments.
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.1
+	title = NSB_soviet_soviet_german_trade_agreement.1.t
+	desc = NSB_soviet_soviet_german_trade_agreement.1.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.1.a
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { base = 5 modifier = { factor = 10 has_war = yes } }
+		FROM = { country_event = { id = NSB_soviet_soviet_german_trade_agreement.2 hours = 1 } }
+	}
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.1.b
+		ai_chance = { base = 1 }
+		FROM = { country_event = { id = NSB_soviet_soviet_german_trade_agreement.3 hours = 1 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.2
+	title = NSB_soviet_soviet_german_trade_agreement.2.t
+	desc = NSB_soviet_soviet_german_trade_agreement.2.desc
+	picture = GFX_report_event_molotov_ribentrop_handshake
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.2.a
+		if = {
+			limit = { country_exists = GER NOT = { has_war_with = GER } }
+			RUE_apply_german_trade_agreement = yes
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_soviet_german_trade_agreement.3
+	title = NSB_soviet_soviet_german_trade_agreement.3.t
+	desc = NSB_soviet_soviet_german_trade_agreement.3.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_soviet_german_trade_agreement.3.a
+		add_opinion_modifier = { target = FROM modifier = RUE_rejected_our_demands }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.1
+	title = NSB_soviet_policies_of_collective_security.1.t
+	desc = NSB_soviet_policies_of_collective_security.1.desc
+	picture = GFX_report_event_SOV_demands
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.1.a
+		trigger = { is_subject = no NOT = { has_war_with = FROM } }
+		ai_chance = { base = 10 modifier = { factor = 2 has_opinion = { target = FROM value > 50 } } }
+		FROM = { country_event = { id = NSB_soviet_policies_of_collective_security.2 hours = 8 random_hours = 4 } }
+	}
+	option = {
+		name = NSB_soviet_policies_of_collective_security.1.c
+		ai_chance = { base = 10 }
+		FROM = { country_event = { id = NSB_soviet_policies_of_collective_security.3 hours = 8 random_hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.2
+	title = NSB_soviet_policies_of_collective_security.2.t
+	desc = NSB_soviet_policies_of_collective_security.2.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.2.a
+		if = {
+			limit = { NOT = { has_war_with = FROM } }
+			diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+			give_guarantee = FROM
+			add_opinion_modifier = { target = FROM modifier = RUE_policies_of_collective_security_opinion }
+			FROM = {
+				give_guarantee = ROOT
+				add_opinion_modifier = { target = ROOT modifier = RUE_policies_of_collective_security_opinion }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NSB_soviet_policies_of_collective_security.3
+	title = NSB_soviet_policies_of_collective_security.3.t
+	desc = NSB_soviet_policies_of_collective_security.3.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_policies_of_collective_security.3.a
+		add_opinion_modifier = { target = FROM modifier = RUE_rejected_defensive_pact }
+	}
+}
+
+
+# DOI Japanese diplomatic proposals and replies.
+country_event = {
+	id = NSB_soviet_foreign_politics_events.262
+	title = soviet.23.t
+	desc = soviet.23.d
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = soviet.23.a
+		trigger = { NOT = { has_war_with = FROM } }
+		ai_chance = { base = 10 modifier = { factor = 2 has_opinion = { target = FROM value > 50 } } }
+		add_opinion_modifier = { target = FROM modifier = border_conflict_reconciled }
+		if = {
+			limit = { FROM = { owns_state = 655 controls_state = 655 } }
+			transfer_state = 655
+		}
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.266 hours = 4 } }
+	}
+	option = {
+		name = NSB_soviet_foreign_politics_events.262.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_opinion = { target = FROM value < -50 } } }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.267 hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.266
+	title = NSB_soviet_foreign_politics_events.266.t
+	desc = NSB_soviet_foreign_politics_events.266.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.266.a
+		add_opinion_modifier = { target = FROM modifier = border_conflict_reconciled }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.267
+	title = NSB_soviet_foreign_politics_events.267.t
+	desc = NSB_soviet_foreign_politics_events.267.desc
+	picture = GFX_report_event_japanese_reply
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.267.a
+
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.263
+	title = NSB_soviet_foreign_politics_events.263.t
+	desc = NSB_soviet_foreign_politics_events.263.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.263.a
+		trigger = {
+			country_exists = USA
+			has_non_aggression_pact_with = FROM
+			NOT = { has_war_with = FROM }
+			NOT = { is_in_faction_with = USA }
+			FROM = { NOT = { is_in_faction_with = USA } }
+		}
+		ai_chance = {
+			base = 10
+			modifier = { factor = 2 has_opinion = { target = FROM value > 50 } }
+			modifier = { factor = 10 has_war_with = USA }
+		}
+		FROM = { RUE_apply_japanese_american_pact = yes }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.268 hours = 1 } }
+	}
+	option = {
+		name = NSB_soviet_foreign_politics_events.263.b
+		ai_chance = { base = 1 modifier = { factor = 5 has_opinion = { target = FROM value < -50 } } modifier = { factor = 100 strength_ratio = { tag = USA ratio < 0.5 } } }
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.269 hours = 4 } }
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.268
+	title = NSB_soviet_foreign_politics_events.268.t
+	desc = NSB_soviet_foreign_politics_events.268.desc
+	picture = GFX_report_event_soviet_japanese_pact
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.268.a
+
+	}
+}
+
+country_event = {
+	id = NSB_soviet_foreign_politics_events.269
+	title = NSB_soviet_foreign_politics_events.269.t
+	desc = NSB_soviet_foreign_politics_events.269.desc
+	picture = GFX_report_event_japanese_reply
+	is_triggered_only = yes
+	option = {
+		name = NSB_soviet_foreign_politics_events.269.a
+
 	}
 }

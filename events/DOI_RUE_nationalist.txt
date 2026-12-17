@@ -1,0 +1,28 @@
+add_namespace = DOI_RUE_nationalist
+
+country_event = {
+	id = DOI_RUE_nationalist.1
+	title = DOI_RUE_nationalist.1.t
+	desc = DOI_RUE_nationalist.1.d
+	picture = GFX_report_event_eng_royal_family
+	is_triggered_only = yes
+	trigger = { original_tag = RUE has_government = fascism }
+	option = {
+		name = DOI_RUE_nationalist.1.a
+		ai_chance = { base = 60 }
+		set_country_flag = DOI_RUE_crown_retained
+		clr_country_flag = DOI_RUE_republic_proclaimed
+		set_cosmetic_tag = DOI_RUE_nationalist_monarchy
+		remove_ideas = DOI_RUE_nationalist_republic
+		add_ideas = DOI_RUE_subordinated_crown
+	}
+	option = {
+		name = DOI_RUE_nationalist.1.b
+		ai_chance = { base = 40 }
+		set_country_flag = DOI_RUE_republic_proclaimed
+		clr_country_flag = DOI_RUE_crown_retained
+		set_cosmetic_tag = DOI_RUE_nationalist_republic
+		remove_ideas = DOI_RUE_subordinated_crown
+		add_ideas = DOI_RUE_nationalist_republic
+	}
+}

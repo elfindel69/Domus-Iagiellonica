@@ -6500,89 +6500,19 @@ focus_tree = {
 
 		available_if_capitulated = yes
 
+		available = { has_government = monarchist }
+
 		completion_reward = {
-			add_timed_idea = {
-				idea = RUE_king_rules_focus
-				days = 720
-			}
-			#Stability gain
+			add_timed_idea = { idea = RUE_king_rules_focus days = 720 }
 			if = {
-				limit = {
-					FRA = { has_government = monarchist }
-				}
-				FRA = {
-					add_ai_strategy = {
-						type = befriend
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = antagonize
-						id = ROOT
-						value = -200
-					}
-					RUE = {
-						add_ai_strategy = {
-							type = befriend
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = alliance
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = antagonize
-							id = PREV
-							value = -200
-						}
-					}
-				}
+				limit = { country_exists = FRA NOT = { has_war_with = FRA } FRA = { has_government = monarchist } }
+				add_opinion_modifier = { target = FRA modifier = RUE_strengthened_relations_with_us }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = RUE_strengthened_relations_with_us } }
 			}
 			if = {
-				limit = {
-					GER = { has_government = monarchist }
-				}
-				GER = {
-					add_ai_strategy = {
-						type = befriend
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = alliance
-						id = ROOT
-						value = 200
-					}
-					add_ai_strategy = {
-						type = antagonize
-						id = ROOT
-						value = -200
-					}
-					RUE = {
-						add_ai_strategy = {
-							type = befriend
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = alliance
-							id = PREV
-							value = 200
-						}
-						add_ai_strategy = {
-							type = antagonize
-							id = PREV
-							value = -200
-						}
-					}
-				}
+				limit = { country_exists = GER NOT = { has_war_with = GER } GER = { OR = { has_government = monarchist has_government = neutrality } } }
+				add_opinion_modifier = { target = GER modifier = RUE_strengthened_relations_with_us }
+				GER = { add_opinion_modifier = { target = ROOT modifier = RUE_strengthened_relations_with_us } }
 			}
 		}
 	}
@@ -6609,12 +6539,14 @@ focus_tree = {
 		available_if_capitulated = no
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_royal_guard }
 			division_template = {
 				name = "Imperial Guards"
 				priority = 2
-				division_names_group = POL_INF_01
+
 				regiments = {
 					infantry = { x = 0 y = 0 }
 					infantry = { x = 0 y = 1 }
@@ -6634,7 +6566,7 @@ focus_tree = {
 			}
 			random_owned_controlled_state = {
 				limit = { ROOT = { has_full_control_of_state = PREV } }
-				prioritize = { 88 } #Krakow
+				prioritize = { 219 } # Moscow
 				create_unit = {
 					division = "name = \"Imperial Guards\" division_template = \"Imperial Guards\" start_experience_factor = 1.0" 
 					owner = RUE
@@ -6668,6 +6600,8 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_royal_officer_corps }
 			army_experience = 50
@@ -6687,6 +6621,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = monarchist
 		
 		}
 		
@@ -6749,9 +6684,11 @@ focus_tree = {
 			factor = 1
 		}
 
+		available = { has_government = monarchist country_exists = POL NOT = { has_war_with = POL } }
+
 		completion_reward = {
 			add_ideas = { RUE_polish_deal }
-			UBD = {
+			POL = {
 				add_timed_idea = {
 					idea = monarchist_influence
 					days = 720
@@ -6771,7 +6708,9 @@ focus_tree = {
 
 		prerequisite = { focus = RUE_and_the_rebuilding_begins }
 		available = {
-			UBD = { exists = yes }
+			has_government = monarchist
+			country_exists = UBD
+			NOT = { has_war_with = UBD }
 			
 		}
 
@@ -6802,6 +6741,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
+		available = { has_government = monarchist }
+
 		completion_reward = {
 			add_ideas = { RUE_monarchist_science }
 		}
@@ -6818,6 +6759,8 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
+
+		available = { has_government = monarchist }
 
 		completion_reward = {
 			add_ideas = { RUE_a_strong_army }
@@ -6843,6 +6786,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -6855,17 +6799,18 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_popularity = { 
-				ideology = monarchist
-				popularity = 0.1
-				}
+			if = {
+				limit = { has_government = monarchist }
+				add_popularity = { ideology = monarchist popularity = 0.1 }
+			}
+			else = { add_popularity = { ideology = neutrality popularity = 0.1 } }
 			add_stability = 0.025
 			random_owned_state = {
 				limit = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -6899,6 +6844,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -6916,7 +6862,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -6950,6 +6896,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7018,6 +6965,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7089,6 +7037,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7140,7 +7089,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7157,7 +7106,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7192,6 +7141,7 @@ focus_tree = {
 		}
 
 		available = {
+			OR = { has_government = monarchist has_government = neutrality }
 			
 		}
 		
@@ -7243,7 +7193,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7260,7 +7210,7 @@ focus_tree = {
 					is_controlled_by = ROOT
 					is_core_of = ROOT
 					free_building_slots = {
-						building = arms_factory
+						building = industrial_complex
 						size > 1
 						include_locked = yes
 					}
@@ -7349,16 +7299,13 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			set_politics = {
-				ruling_party = neutrality
-				elections_allowed = yes
-			}
-			# if = {
-			# 	limit = {
-			# 		NOT = {has_idea = POL_jan_v}
-			# 	}
-			# 	add_ideas = POL_jan_v
-			#} 
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			promote_character = RUE_pyotr_wrangel
+			drop_cosmetic_tag = yes
+			remove_ideas = DOI_RUE_subordinated_crown
+			remove_ideas = DOI_RUE_nationalist_republic
+			clr_country_flag = DOI_RUE_crown_retained
+			clr_country_flag = DOI_RUE_republic_proclaimed
 		}
 	}
 	focus = {
@@ -7375,6 +7322,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7413,6 +7361,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7469,6 +7418,7 @@ focus_tree = {
 			factor = 1
 		}
 		available = {
+			has_government = neutrality
 		
 		}
 		bypass = {
@@ -7496,6 +7446,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7532,6 +7483,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = neutrality
 		
 		}
 		
@@ -7550,6 +7502,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_war_support = 0.15
+			add_country_leader_trait = DOI_RUE_architect_of_reconstruction
 		}
 	}
 	focus = {
@@ -7641,7 +7594,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_timed_idea = {
-				idea = POL_communist_government
+				idea = RUE_communist_government
 				days = 720
 			}
 		}
@@ -7672,6 +7625,32 @@ focus_tree = {
 				ruling_party = communism
 				elections_allowed = no
 			}
+			add_country_leader_role = {
+				character = RUE_nikolay_bukharin
+				country_leader = {
+					ideology = marxism
+					traits = { defender_of_the_peasantry }
+					expire = "1965.1.1.1"
+				}
+				promote_leader = yes
+			}
+			# Preserve accumulated military bonuses while changing the displayed variant.
+			if = {
+				limit = { has_dynamic_modifier = RUE_the_red_army_dynamic_modifier_alt }
+				remove_dynamic_modifier = { modifier = RUE_the_red_army_dynamic_modifier_alt }
+				add_dynamic_modifier = { modifier = RUE_the_red_army_dynamic_modifier }
+			}
+			if = {
+				limit = { has_dynamic_modifier = RUE_soviet_airforce_dynamic_modifier_alt }
+				remove_dynamic_modifier = { modifier = RUE_soviet_airforce_dynamic_modifier_alt }
+				add_dynamic_modifier = { modifier = RUE_soviet_airforce_dynamic_modifier }
+			}
+			else_if = {
+				limit = { has_dynamic_modifier = RUE_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt }
+				remove_dynamic_modifier = { modifier = RUE_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt }
+				add_dynamic_modifier = { modifier = RUE_soviet_airforce_aircraft_production_focus_dynamic_modifier }
+			}
+
 		}
 	}
 	
@@ -7726,18 +7705,12 @@ focus_tree = {
 		relative_position_id = RUE_the_fate_of_the_royal_family
 		cost = 5
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_socialism_in_one_country_ns_tt
-
 			add_political_power = 25
-
-			
 		}
 	}
 
@@ -7750,11 +7723,9 @@ focus_tree = {
 		relative_position_id = RUE_socialism_in_one_country
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA FOCUS_FILTER_STABILITY}
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
 			
@@ -7775,18 +7746,12 @@ focus_tree = {
 		relative_position_id = RUE_communist_science
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_secure_the_administration_ns_tt
-
 			add_political_power = 50
-
-			
 		}
 	}
 
@@ -7800,14 +7765,11 @@ focus_tree = {
 		relative_position_id = RUE_secure_the_administration
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_the_collectivization_process_ns_tt
 
 			add_stability = -0.05
 			add_war_support = -0.05
@@ -7932,18 +7894,12 @@ focus_tree = {
 		relative_position_id = RUE_the_stalin_constitution
 		cost = 5
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_organization_centralization_discipline_ns_tt
-
 			add_political_power = 50
-
-			
 		}
 	}
 
@@ -7956,9 +7912,7 @@ focus_tree = {
 		relative_position_id = RUE_the_collectivization_process
 		cost = 10
 
-		available = {
-
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 
@@ -8022,7 +7976,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RUE_stalins_cult_of_personality
-		icon = GFX_focus_SOV_stalins_cult_of_personality
+		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = RUE_organization_centralization_discipline }
 		x = 0
 		y = 1
@@ -8032,7 +7986,7 @@ focus_tree = {
 		available = {
 			
 			has_country_leader = {
-				character = RUE_iosif_stalin
+				character = RUE_nikolay_bukharin
 				ruling_only = yes
 			}
 		}
@@ -8091,7 +8045,7 @@ focus_tree = {
 						}
 					}
 					create_equipment_variant = {
-						name = "IS-2"
+						name = "Heavy Tank Model 1943"
 						type = heavy_tank_chassis_3
 						parent_version = 0
 						modules = {
@@ -8119,7 +8073,7 @@ focus_tree = {
 						}
 					}
 					create_equipment_variant = {
-						name = "IS-2"
+						name = "Heavy Tank Model 1943"
 						type = heavy_tank_chassis_3
 						parent_version = 0
 						modules = {
@@ -8154,15 +8108,13 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_the_faithful_servant_of_lenin }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT}
 
 		completion_reward = {
 			add_war_support = 0.05
-			add_country_leader_trait = stalin_inheritor_of_lenin
+			add_country_leader_trait = DOI_RUE_revolutionary_vanguard
 		}
 	}
 
@@ -8175,24 +8127,12 @@ focus_tree = {
 		relative_position_id = RUE_inheritor_of_the_mantle_of_lenin
 		cost = 10
 		
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			#Academies of Sciences decisions are 50% cheaper
-			divide_variable = { SOV_national_academy_of_sciences_construction_cost = 2 }
-			custom_effect_tooltip = SOV_brilliant_genius_academies_of_sciences_tt
-
-			
-			
-				swap_ruler_traits = {
-					remove = stalin_inheritor_of_lenin
-					add = stalin_inheritor_of_lenin_genius
-				}
-			
+			add_country_leader_trait = DOI_RUE_socialist_science
 		}
 	}
 
@@ -8207,15 +8147,13 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_inheritor_of_the_mantle_of_lenin }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			add_stability = 0.1
-			add_country_leader_trait = stalin_servant_of_lenin
+			add_stability = 0.10
+			add_country_leader_trait = DOI_RUE_economic_reformer
 		}
 	}
 
@@ -8228,22 +8166,12 @@ focus_tree = {
 		relative_position_id = RUE_the_faithful_servant_of_lenin
 		cost = 10
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			custom_effect_tooltip = SOV_ban_excessive_hero_worship_dec_cost_tt
-			SOV_foreign_politics_decision_cost_reduction_effect = yes
-
-			
-			swap_ruler_traits = {
-				remove = stalin_servant_of_lenin
-				add = stalin_servant_of_lenin_worship
-			}
-			
+			add_country_leader_trait = DOI_RUE_collective_leadership
 		}
 	}
 
@@ -8256,59 +8184,13 @@ focus_tree = {
 		relative_position_id = RUE_inheritor_of_the_mantle_of_lenin
 		cost = 5
 		
-		available = {
-		
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
 			add_political_power = 50
-
-			#Swap Stalin's Trait
-			if = { #INHERITOR BRANCH
-				limit = {
-					has_completed_focus = RUE_inheritor_of_the_mantle_of_lenin
-				}
-				if = {
-					limit = {
-						has_completed_focus = RUE_brilliant_genius
-					}
-					swap_ruler_traits = {
-						remove = stalin_inheritor_of_lenin_genius
-						add = stalin_inheritor_of_lenin_final
-					}
-				}
-				else = {
-					swap_ruler_traits = {
-						remove = stalin_inheritor_of_lenin
-						add = stalin_inheritor_of_lenin_leader
-					}
-				}
-			}
-			else_if = { #SERVANT BRANCH
-				limit = {
-					has_completed_focus = RUE_the_faithful_servant_of_lenin
-				}
-				if = {
-					limit = {
-						has_completed_focus = RUE_ban_excessive_hero_worship
-					}
-					swap_ruler_traits = {
-						remove = stalin_servant_of_lenin_worship
-						add = stalin_servant_of_lenin_final
-					}
-				}
-				else = {
-					swap_ruler_traits = {
-						remove = stalin_servant_of_lenin
-						add = stalin_servant_of_lenin_leader
-					}
-				}
-			}
-			else = {
-				custom_effect_tooltip = RUE_leader_of_the_party_and_the_people_trait_tt
-			}
+			add_stability = 0.05
 		}
 	}
 
@@ -8324,24 +8206,12 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_architect_of_communism }
 		
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 
 		completion_reward = {
-			add_country_leader_trait = stalin_great_commander
-			add_field_marshal_role = {
-				character = "SOV_iosif_stalin"
-				traits={ old_guard politically_connected media_personality harsh_leader }
-				skill=3
-				attack_skill=1
-				defense_skill=3
-				planning_skill=3
-				logistics_skill=3
-				legacy_id=0
-			}
+			add_country_leader_trait = DOI_RUE_defender_of_revolution
 		}
 	}
 
@@ -8357,40 +8227,30 @@ focus_tree = {
 
 		mutually_exclusive = { focus = RUE_great_commander }
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			add_country_leader_trait = stalin_architect_of_communism
+			add_country_leader_trait = DOI_RUE_architect_of_socialism
 		}
 	}
 
 	focus = {
 		id = RUE_father_of_nations
-		icon = GFX_focus_SOV_father_of_nations
+		icon = GFX_focus_generic_join_comintern
 		prerequisite = { focus = RUE_great_commander focus = RUE_architect_of_communism }
 		x = 1
 		y = 1
 		relative_position_id = RUE_great_commander
 		cost = 10
 
-		available = {
-			
-		}
+		available = { has_government = communism }
 		
 		search_filters = {FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			swap_ruler_traits = {
-				remove = stalin_heart_of_steel
-				add = stalin_father_of_nations
-			}
-			hidden_effect = {
-				play_song = "comintern_war_1"
-			}
+			add_country_leader_trait = DOI_RUE_socialist_union
 		}
 	}
 
@@ -8493,12 +8353,8 @@ focus_tree = {
 				ruling_party = fascism
 				elections_allowed = no
 			}
-			# if = {
-			# 	limit = {
-			# 		NOT = {has_idea = POL_jan_v}
-			# 	}
-			# 	add_ideas = POL_jan_v
-			# } 
+			promote_character = RUE_konstantin_rodzayevsky
+			country_event = { id = DOI_RUE_nationalist.1 }
 		}
 	}
 
@@ -8514,17 +8370,14 @@ focus_tree = {
 			factor = 10
 		}
 		available_if_capitulated = yes
+		available = { has_government = fascism country_exists = GER NOT = { has_war_with = GER } }
 		completion_reward = {
 			add_timed_idea = {
 				idea = RUE_approach_germany
 				days = 720
 			}
-			GER = {
-				add_timed_idea = {
-					idea = approach_fascist_leadership
-					days = 720
-				}
-			}
+			add_opinion_modifier = { target = GER modifier = RUE_strengthened_relations_with_us }
+			GER = { add_opinion_modifier = { target = ROOT modifier = RUE_strengthened_relations_with_us } }
 		}
 	}
 
@@ -8540,6 +8393,7 @@ focus_tree = {
 			factor = 10
 		}
 		available_if_capitulated = yes
+		available = { has_government = fascism country_exists = ITA ITA = { has_government = fascism } NOT = { has_war_with = ITA } }
 		completion_reward = {
 			add_timed_idea = {
 				idea = RUE_approach_italy
@@ -8656,12 +8510,12 @@ focus_tree = {
 				ruling_party = democratic
 				elections_allowed = yes
 			}
-			# if = {
-			# 	limit = {
-			# 		NOT = {has_idea = POL_jan_v}
-			# 	}
-			# 	add_ideas = POL_jan_v
-			# } 
+			promote_character = RUE_aleksandr_kerensky
+			drop_cosmetic_tag = yes
+			remove_ideas = DOI_RUE_subordinated_crown
+			remove_ideas = DOI_RUE_nationalist_republic
+			clr_country_flag = DOI_RUE_crown_retained
+			clr_country_flag = DOI_RUE_republic_proclaimed 
 			
 		}
 	}
@@ -8705,6 +8559,7 @@ focus_tree = {
 		}
 
 		available_if_capitulated = yes
+		available = { has_government = democratic }
 
 		completion_reward = {
 			add_ideas = volunteer_corps_focus
@@ -8724,9 +8579,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-
-		}
+		available = { has_government = democratic }
 		
 		bypass = {
 
@@ -8761,9 +8614,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-
-		}
+		available = { has_government = democratic country_exists = USA NOT = { has_war_with = USA } }
 		
 		bypass = {
 
@@ -8801,7 +8652,9 @@ focus_tree = {
 		}
 
 		available = {
-			UKR = {exists = yes}
+			has_government = democratic
+			country_exists = UKR
+			NOT = { has_war_with = UKR }
 		}
 		
 		bypass = {
@@ -8843,6 +8696,7 @@ focus_tree = {
 		}
 
 		available = {
+			has_government = democratic
 			any_owned_state = {
 				is_core_of = ROOT
 				infrastructure < 3
@@ -8863,53 +8717,53 @@ focus_tree = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			random_owned_state = {
 				limit = { 
 					is_core_of = ROOT 
 					infrastructure < 3
-					not = { has_state_flag = FRA_autoroutes_target }
+					not = { has_state_flag = DOI_RUE_road_project_target }
 				}
 				add_building_construction = {
 					type = infrastructure
 					level = 2
 					instant_build = yes
 				}
-				set_state_flag = FRA_autoroutes_target
+				set_state_flag = DOI_RUE_road_project_target
 			}
 			
 		}
@@ -8933,9 +8787,7 @@ focus_tree = {
 			factor = 1
 		}
 
-		available = {
-			
-		}
+		available = { has_government = democratic }
 		
 		bypass = {
 
@@ -8989,6 +8841,7 @@ focus_tree = {
 			focus = RUE_form_the_military_industry
 		}
 		available = {
+			has_government = democratic
 			if = {
 				limit = { amount_research_slots > 3 }
 				num_of_factories > 75
@@ -9392,14 +9245,16 @@ focus_tree = {
 		}
 		
 		bypass = {
-			OR = {
-				NOT = { country_exists = FRA }
-				FRA = { has_capitulated = yes }
-			}
 			NOT = {
-				any_other_country = {
-					is_faction_leader = yes
-					RUE_is_valid_collective_security_target = yes
+				OR = {
+					AND = {
+						country_exists = FRA
+						FRA = { RUE_is_valid_collective_security_target = yes }
+					}
+					any_other_country = {
+						is_faction_leader = yes
+						RUE_is_valid_collective_security_target = yes
+					}
 				}
 			}
 		}
@@ -9423,10 +9278,12 @@ focus_tree = {
 			else_if = { #ENG is first fallback target
 				limit = {
 					country_exists = ENG
-					is_faction_leader = yes
-					ENG = {	RUE_is_valid_collective_security_target = yes }
+					ENG = {
+						is_faction_leader = yes
+						RUE_is_valid_collective_security_target = yes
+					}
 				}
-				set_variable = { RUE_collective_security_target = FRA }
+				set_variable = { RUE_collective_security_target = ENG }
 				ENG = { country_event = { id = NSB_soviet_policies_of_collective_security.1 hours = 8 random_hours = 4 } }
 			}
 			else_if = { #Non-Fascist European faction leader is next
@@ -9466,16 +9323,6 @@ focus_tree = {
 
 			custom_effect_tooltip = RUE_seek_a_defense_pact_with_the_allies_event_effects_tt
 
-			if = {
-				limit = {
-					country_exists = POL
-					POL = { RUE_is_valid_collective_security_target = yes }
-					var:RUE_collective_security_target = {
-						capital_scope = { is_on_continent = europe }
-					}
-				}
-				custom_effect_tooltip = RUE_seek_a_defense_pact_with_the_allies_poland_tt
-			}
 		}
 	}
 
@@ -9638,197 +9485,7 @@ focus_tree = {
 
 			custom_effect_tooltip = if_they_accept #This will also make GER more likely to take Molotov-Ribbentrop pact and less to take Anti-Soviet Pact
 			effect_tooltip = {
-				if = {
-					limit = {
-						has_dlc = "Man the Guns"
-					}
-					if = {
-						limit = {
-							NOT = { has_tech = basic_ship_hull_cruiser }
-						}
-						set_technology = { basic_ship_hull_cruiser = 1 }
-					}
-					if = {
-						limit = {
-							NOT = { has_tech = basic_cruiser_armor_scheme }
-						}
-						set_technology = { basic_cruiser_armor_scheme = 1 }
-					}
-					if = {
-						limit = {
-							has_tech = basic_medium_battery
-						}
-						create_equipment_variant = {
-							name = "Hipper Class"
-							type = ship_hull_cruiser_2
-							name_group = RUE_CA_HISTORICAL
-							parent_version = 0
-							modules = {
-								fixed_ship_battery_slot = ship_medium_battery_2
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = cruiser_ship_engine_1
-								fixed_ship_secondaries_slot = empty
-								fixed_ship_armor_slot = ship_armor_cruiser_2
-								front_1_custom_slot = ship_anti_air_1
-								mid_1_custom_slot = ship_torpedo_1
-								mid_2_custom_slot = ship_airplane_launcher_1
-								rear_1_custom_slot = ship_medium_battery_2
-							}
-						}
-					}
-					else = {
-						create_equipment_variant = {
-							name = "Hipper Class"
-							type = ship_hull_cruiser_2
-							name_group = RUE_CA_HISTORICAL
-							parent_version = 0
-							modules = {
-								fixed_ship_battery_slot = ship_medium_battery_1
-								fixed_ship_anti_air_slot = ship_anti_air_1
-								fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-								fixed_ship_radar_slot = empty
-								fixed_ship_engine_slot = cruiser_ship_engine_1
-								fixed_ship_secondaries_slot = empty
-								fixed_ship_armor_slot = ship_armor_cruiser_2
-								front_1_custom_slot = ship_anti_air_1
-								mid_1_custom_slot = ship_torpedo_1
-								mid_2_custom_slot = ship_airplane_launcher_1
-								rear_1_custom_slot = ship_medium_battery_1
-							}
-						}
-					}
-					
-					# CA: Lützow -> Petropavlovsk
-					add_equipment_production = {
-						equipment = {
-							type = ship_hull_cruiser_2
-							creator = "RUE"
-							version_name = "Hipper Class"
-						}
-						name = "Petropavlovsk"
-						requested_factories = 1
-						progress = 0.5
-						amount = 1
-					}
-
-					if = { #Default name
-						limit = {
-							has_government = communism
-						}
-						add_tech_bonus = {
-							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
-							bonus = 0.5
-							uses = 2
-							category = ship_modules_tech
-							category = bb_tech
-							category = dd_tech
-						}
-					}
-					else = { #Alt name
-						add_tech_bonus = {
-							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
-							bonus = 0.5
-							uses = 2
-							category = ship_modules_tech
-							category = bb_tech
-							category = dd_tech
-						}
-					}
-				}
-				else = { #No MTG
-					if = {
-						limit = {
-							NOT = { has_tech = basic_heavy_cruiser }
-						}
-						set_technology = { basic_heavy_cruiser = 1 }
-					}
-					create_equipment_variant = {
-						name = "Hipper Class"
-						type = heavy_cruiser_2
-						parent_version = 0
-						upgrades = {
-							ship_reliability_upgrade = 1
-							ship_engine_upgrade = 1
-							ship_armor_upgrade = 2
-							ship_gun_upgrade = 2
-						}
-					}
-
-					add_equipment_production = {
-						equipment = {
-							type = heavy_cruiser_2
-							creator = "RUE"
-						}
-						requested_factories = 1
-						progress = 0.5
-						amount = 1
-					}
-
-					if = { #Default name
-						limit = {
-							has_government = communism
-						}
-						add_tech_bonus = {
-							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
-							bonus = 0.5
-							uses = 2
-							category = ca_tech
-							category = bb_tech
-							category = dd_tech
-						}
-					}
-					else = { #Alt name
-						add_tech_bonus = {
-							name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
-							bonus = 0.5
-							uses = 2
-							category = ca_tech
-							category = bb_tech
-							category = dd_tech
-						}
-					}
-				}
-
-				if = { #Default name
-					limit = {
-						has_government = communism
-					}
-					add_tech_bonus = {
-						name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
-						bonus = 0.5
-						uses = 2
-						category = air_equipment
-					}
-				}
-				else = { #Alt name
-					add_tech_bonus = {
-						name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
-						bonus = 0.5
-						uses = 2
-						category = air_equipment
-					}
-				}
-
-				#Effects to Germans
-				GER = {
-					add_timed_idea = { idea = RUE_soviet_german_trade_agreement days = 545 } #Technically 1 year but really 18 months for Soviet payment 
-					capital_scope = {
-						add_dynamic_modifier = { modifier = RUE_soviet_imports }
-					}
-				}
-
-				add_opinion_modifier = {
-					target = GER
-					modifier = RUE_strengthened_relations_with_us
-				}
-				GER = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = RUE_strengthened_relations_with_us
-					}
-				}
+				RUE_apply_german_trade_agreement = yes
 			}
 		}
 	}
@@ -11622,7 +11279,7 @@ focus_tree = {
 				custom_effect_tooltip = if_they_accept
 				effect_tooltip = {
 					add_opinion_modifier = { target = RUE modifier = border_conflict_reconciled }
-					transfer_state = 655
+					if = { limit = { 655 = { is_owned_by = RUE is_controlled_by = RUE } } transfer_state = 655 }
 					diplomatic_relation = {
 						country = RUE
 						relation = non_aggression_pact
@@ -11692,6 +11349,8 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = RUE_paranoia_system_active_flag }
 			country_exists = JAP
+			country_exists = USA
+			has_non_aggression_pact_with = JAP
 			NOT = { has_war_with = JAP }
 			is_subject = no
 			JAP = {
@@ -11708,74 +11367,7 @@ focus_tree = {
 			#Potential effects
 			custom_effect_tooltip = if_they_accept
 			effect_tooltip = {
-				#War
-				if = {
-					limit = {
-						JAP = {	has_war_with = USA }
-						NOT = { RUE = { has_war_with = USA } }
-					}
-					RUE = { add_to_war = { targeted_alliance = JAP enemy = USA hostility_reason = asked_to_join } }
-				}
-				else_if = {
-					limit = {
-						RUE = { has_war_with = USA }
-						NOT = { JAP = {	has_war_with = USA } }
-					}
-					JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
-				}
-				else_if = {
-					limit = {
-						NOT = { RUE = { has_war_with = USA } }
-						NOT = { JAP = {	has_war_with = USA } }
-					}
-					RUE = {
-						declare_war_on = {
-							target = USA
-							type = annex_everything
-						}
-					}
-					JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
-				}
-
-				#Diplo stuff
-				JAP = {
-					if = {
-						limit = {
-							NOT = {
-								has_non_aggression_pact_with = RUE
-							}
-						}
-						diplomatic_relation = {
-							country = RUE
-							relation = non_aggression_pact
-							active = yes
-						}
-					}
-				}
-
-				#Claims
-				463 = { add_claim_by = RUE } #Alaska
-				650 = { add_claim_by = RUE } #Atu Island
-				632 = { add_claim_by = JAP } #Wake Island
-				631 = { add_claim_by = JAP } #Midway Island
-				629 = { add_claim_by = JAP } #Hawaii
-				630 = { add_claim_by = JAP } #Johnston Atoll
-				727 = { add_claim_by = JAP } #Line Islands
-				642 = { add_claim_by = JAP } #Phoenix Island
-				638 = { add_claim_by = JAP } #Guam
-
-				#Relations stuff
-				JAP = {
-					add_opinion_modifier = { target = RUE modifier = RUE_soviet_japanese_pact_against_usa }
-				}
-
-				#Targeted NS
-				RUE = {
-					add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
-				}
-				JAP = {
-					add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
-				}
+				RUE_apply_japanese_american_pact = yes
 			}
 		}
 	}

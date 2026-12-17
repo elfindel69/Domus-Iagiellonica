@@ -1,0 +1,559 @@
+# Upgrade the active DOI industrial concern after National Specialists.
+RUE_replace_industrial_designer = {
+	custom_effect_tooltip = RUE_industrial_concern_upgrade_tt
+	if = {
+		limit = { has_idea = RUE_tsaritsyn_tractor_factory }
+		swap_ideas = {
+			remove_idea = RUE_tsaritsyn_tractor_factory
+			add_idea = RUE_tsaritsyn_tractor_factory_improved
+		}
+	}
+	else_if = {
+		limit = { has_idea = RUE_petrograd_polytechnical_institute }
+		swap_ideas = {
+			remove_idea = RUE_petrograd_polytechnical_institute
+			add_idea = RUE_petrograd_polytechnical_institute_improved
+		}
+	}
+	else_if = {
+		limit = { has_idea = RUE_soviet_railways }
+		swap_ideas = {
+			remove_idea = RUE_soviet_railways
+			add_idea = RUE_soviet_railways_improved
+		}
+	}
+}
+
+RUE_fortify_mongolian_border_effect = {
+	330 = {
+		add_building_construction = { #ULAAN BAATAR
+			type = bunker
+			level = 1
+			instant_build = yes
+			province = 4801
+		}
+	}
+	if = {
+		limit = {
+			761 = { #HULUNBUIR
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		819 = {
+			add_building_construction = { #BORDER
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = {
+					id = 4792
+					id = 12557
+					id = 1743
+				}
+			}
+		}
+		ROOT = { set_country_flag = RUE_mongolian_forts_1_flag }
+	}
+	if = {
+		limit = {
+			612 = { #CHAHAR
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		if = { #Do not repeat same province twice
+			limit = {
+				ROOT = { has_country_flag = RUE_mongolian_forts_1_flag }
+			}
+			819 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 12629
+						id = 4873
+					}
+				}
+			}
+		}
+		else = {
+			819 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 1743
+						id = 12629
+						id = 4873
+					}
+				}
+			}
+		}
+		817 = {
+			add_building_construction = { #BORDER
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = {
+					id = 10575
+					id = 4655
+				}
+			}
+		}
+		ROOT = { clr_country_flag = RUE_mongolian_forts_1_flag }
+		ROOT = { set_country_flag = RUE_mongolian_forts_2_flag }
+	}
+	if = {
+		limit = {
+			621 = { #SUIYUAN
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		if = { #Do not repeat same province twice
+			limit = {
+				ROOT = { has_country_flag = RUE_mongolian_forts_2_flag }
+			}
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 1723
+						id = 1853
+						id = 12539
+						id = 10558
+					}
+				}
+			}
+		}
+		else = {
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 4655
+						id = 1723
+						id = 1853
+						id = 12539
+						id = 10558
+					}
+				}
+			}
+		}
+		ROOT = { clr_country_flag = RUE_mongolian_forts_2_flag }
+		ROOT = { set_country_flag = RUE_mongolian_forts_3_flag }
+	}
+	if = {
+		limit = {
+			756 = { #JIUQUAN
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		if = { #Do not repeat same province twice
+			limit = {
+				ROOT = { has_country_flag = RUE_mongolian_forts_3_flag }
+			}
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 10689
+						id = 4786
+						id = 1781
+					}
+				}
+			}
+		}
+		else = {
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 10558
+						id = 10689
+						id = 4786
+						id = 1781
+					}
+				}
+			}
+		}
+		ROOT = { clr_country_flag = RUE_mongolian_forts_3_flag }
+		ROOT = { set_country_flag = RUE_mongolian_forts_4_flag }
+	}
+	if = {
+		limit = {
+			760 = { #DABANCHENG
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		if = { #Do not repeat same province twice
+			limit = {
+				ROOT = { has_country_flag = RUE_mongolian_forts_4_flag }
+			}
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 10560
+						id = 1855
+					}
+				}
+			}
+		}
+		else = {
+			817 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 1781
+						id = 10560
+						id = 1855
+					}
+				}
+			}
+		}
+		817 = {
+			add_building_construction = { #BORDER
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = {
+					id = 7808
+				}
+			}
+		}
+		ROOT = { clr_country_flag = RUE_mongolian_forts_4_flag }
+		ROOT = { set_country_flag = RUE_mongolian_forts_5_flag }
+	}
+	if = {
+		limit = {
+			618 = { #DZUNGARIA
+				controller = {
+					RUE_is_threated_by_japan = yes
+				}
+			}
+		}
+		if = { #Do not repeat same province twice
+			limit = {
+				ROOT = { has_country_flag = RUE_mongolian_forts_5_flag }
+			}
+			818 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 7870
+						id = 1774
+						id = 10539
+						id = 4751
+					}
+				}
+			}
+		}
+		else = {
+			818 = {
+				add_building_construction = { #BORDER
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						id = 7808
+						id = 7870
+						id = 1774
+						id = 10539
+						id = 4751
+					}
+				}
+			}
+		}
+		ROOT = { clr_country_flag = RUE_mongolian_forts_5_flag }
+	}
+}
+
+RUE_apply_german_trade_agreement = {
+	if = {
+		limit = {
+			has_dlc = "Man the Guns"
+		}
+		if = {
+			limit = {
+				NOT = { has_tech = basic_ship_hull_cruiser }
+			}
+			set_technology = { basic_ship_hull_cruiser = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_tech = basic_cruiser_armor_scheme }
+			}
+			set_technology = { basic_cruiser_armor_scheme = 1 }
+		}
+		if = {
+			limit = {
+				has_tech = basic_medium_battery
+			}
+			create_equipment_variant = {
+				name = "Hipper Class"
+				type = ship_hull_cruiser_2
+				name_group = RUE_CA_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_1
+					fixed_ship_secondaries_slot = empty
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					front_1_custom_slot = ship_anti_air_1
+					mid_1_custom_slot = ship_torpedo_1
+					mid_2_custom_slot = ship_airplane_launcher_1
+					rear_1_custom_slot = ship_medium_battery_2
+				}
+			}
+		}
+		else = {
+			create_equipment_variant = {
+				name = "Hipper Class"
+				type = ship_hull_cruiser_2
+				name_group = RUE_CA_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_1
+					fixed_ship_secondaries_slot = empty
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					front_1_custom_slot = ship_anti_air_1
+					mid_1_custom_slot = ship_torpedo_1
+					mid_2_custom_slot = ship_airplane_launcher_1
+					rear_1_custom_slot = ship_medium_battery_1
+				}
+			}
+		}
+		
+		# CA: Lützow -> Petropavlovsk
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_2
+				creator = "RUE"
+				version_name = "Hipper Class"
+			}
+			name = "Petropavlovsk"
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+
+		if = { #Default name
+			limit = {
+				has_government = communism
+			}
+			add_tech_bonus = {
+				name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
+				bonus = 0.5
+				uses = 2
+				category = ship_modules_tech
+				category = bb_tech
+				category = dd_tech
+			}
+		}
+		else = { #Alt name
+			add_tech_bonus = {
+				name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
+				bonus = 0.5
+				uses = 2
+				category = ship_modules_tech
+				category = bb_tech
+				category = dd_tech
+			}
+		}
+	}
+	else = { #No MTG
+		if = {
+			limit = {
+				NOT = { has_tech = basic_heavy_cruiser }
+			}
+			set_technology = { basic_heavy_cruiser = 1 }
+		}
+		create_equipment_variant = {
+			name = "Hipper Class"
+			type = heavy_cruiser_2
+			parent_version = 0
+			upgrades = {
+				ship_reliability_upgrade = 1
+				ship_engine_upgrade = 1
+				ship_armor_upgrade = 2
+				ship_gun_upgrade = 2
+			}
+		}
+
+		add_equipment_production = {
+			equipment = {
+				type = heavy_cruiser_2
+				creator = "RUE"
+			}
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+
+		if = { #Default name
+			limit = {
+				has_government = communism
+			}
+			add_tech_bonus = {
+				name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
+				bonus = 0.5
+				uses = 2
+				category = ca_tech
+				category = bb_tech
+				category = dd_tech
+			}
+		}
+		else = { #Alt name
+			add_tech_bonus = {
+				name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
+				bonus = 0.5
+				uses = 2
+				category = ca_tech
+				category = bb_tech
+				category = dd_tech
+			}
+		}
+	}
+
+	if = { #Default name
+		limit = {
+			has_government = communism
+		}
+		add_tech_bonus = {
+			name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name
+			bonus = 0.5
+			uses = 2
+			category = air_equipment
+		}
+	}
+	else = { #Alt name
+		add_tech_bonus = {
+			name = NSB_soviet_soviet_german_trade_agreement_tech_bonus_name_alt
+			bonus = 0.5
+			uses = 2
+			category = air_equipment
+		}
+	}
+
+	#Effects to Germans
+	GER = {
+		add_timed_idea = { idea = RUE_soviet_german_trade_agreement days = 545 } #Technically 1 year but really 18 months for Soviet payment 
+		capital_scope = {
+			add_dynamic_modifier = { modifier = RUE_soviet_imports days = 545 }
+		}
+	}
+
+	add_opinion_modifier = {
+		target = GER
+		modifier = RUE_strengthened_relations_with_us
+	}
+	GER = {
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = RUE_strengthened_relations_with_us
+		}
+	}
+}
+
+RUE_apply_japanese_american_pact = {
+	#War
+	if = {
+		limit = {
+			JAP = {	has_war_with = USA }
+			NOT = { RUE = { has_war_with = USA } }
+		}
+		RUE = { add_to_war = { targeted_alliance = JAP enemy = USA hostility_reason = asked_to_join } }
+	}
+	else_if = {
+		limit = {
+			RUE = { has_war_with = USA }
+			NOT = { JAP = {	has_war_with = USA } }
+		}
+		JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
+	}
+	else_if = {
+		limit = {
+			NOT = { RUE = { has_war_with = USA } }
+			NOT = { JAP = {	has_war_with = USA } }
+		}
+		RUE = {
+			declare_war_on = {
+				target = USA
+				type = annex_everything
+			}
+		}
+		JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
+	}
+
+	#Diplo stuff
+	JAP = {
+		if = {
+			limit = {
+				NOT = {
+					has_non_aggression_pact_with = RUE
+				}
+			}
+			diplomatic_relation = {
+				country = RUE
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+	}
+
+	#Claims
+	463 = { if = { limit = { is_owned_by = USA } add_claim_by = RUE } } #Alaska
+	650 = { if = { limit = { is_owned_by = USA } add_claim_by = RUE } } #Atu Island
+	632 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Wake Island
+	631 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Midway Island
+	629 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Hawaii
+	630 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Johnston Atoll
+	727 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Line Islands
+	642 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Phoenix Island
+	638 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Guam
+
+	#Relations stuff
+	RUE = { add_opinion_modifier = { target = JAP modifier = RUE_soviet_japanese_pact_against_usa } }
+	JAP = {
+		add_opinion_modifier = { target = RUE modifier = RUE_soviet_japanese_pact_against_usa }
+	}
+
+	#Targeted NS
+	RUE = {
+		add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
+	}
+	JAP = {
+		add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
+	}
+}
