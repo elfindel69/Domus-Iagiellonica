@@ -9423,10 +9423,12 @@ focus_tree = {
 			else_if = { #ENG is first fallback target
 				limit = {
 					country_exists = ENG
-					is_faction_leader = yes
-					ENG = {	RUE_is_valid_collective_security_target = yes }
+					ENG = {
+						is_faction_leader = yes
+						RUE_is_valid_collective_security_target = yes
+					}
 				}
-				set_variable = { RUE_collective_security_target = FRA }
+				set_variable = { RUE_collective_security_target = ENG }
 				ENG = { country_event = { id = NSB_soviet_policies_of_collective_security.1 hours = 8 random_hours = 4 } }
 			}
 			else_if = { #Non-Fascist European faction leader is next
