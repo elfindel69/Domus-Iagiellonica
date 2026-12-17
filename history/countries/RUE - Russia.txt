@@ -18,6 +18,7 @@ set_party_name = {
 
 #COUNTRY LEADERS
 recruit_character = RUE_tsar_michail_II
+recruit_character = RUE_pyotr_wrangel
 recruit_character = RUE_tsar_vsevolod_ivanovich
 recruit_character = RUE_iosif_stalin
 recruit_character = RUE_supreme_soviet #This is a fake character! Proper country leader role is added via focus
