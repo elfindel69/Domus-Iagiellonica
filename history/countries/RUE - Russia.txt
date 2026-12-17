@@ -318,6 +318,28 @@ if = {
 	}
 }
 
+# Russian industrial plan: country variables used by the RUE dynamic spirits.
+set_variable = { RUE_fyp_factory_requirement_tier_1 = 100 }
+set_variable = { RUE_fyp_factory_requirement_tier_2 = 120 }
+set_variable = { RUE_fyp_factory_requirement_tier_3 = 130 }
+set_variable = { RUE_fyp_factory_requirement_tier_4 = 150 }
+set_variable = { RUE_fyp_factory_requirement_tier_5 = 200 }
+set_variable = { RUE_fyp_production_factory_efficiency_gain_factor = -0.15 }
+set_variable = { RUE_fyp_production_factory_max_efficiency_factor = 0.05 }
+set_variable = { RUE_fyp_consumer_goods_factor = 0.05 }
+set_variable = { RUE_fyp_production_speed_industrial_complex_factor = 0.05 }
+set_variable = { RUE_fyp_industrial_concern_cost_factor = -0.15 }
+set_variable = { RUE_fyp_local_resources_factor = 0 }
+set_variable = { RUE_fyp_line_change_production_efficiency_factor = 0 }
+set_variable = { RUE_fyp_production_speed_arms_factory_factor = 0.1 }
+set_variable = { RUE_fyp_production_factory_start_efficiency_factor = 0 }
+set_variable = { RUE_fyp_industrial_capacity_factory = 0 }
+set_variable = { RUE_fyp_industrial_capacity_dockyard = 0 }
+set_variable = { RUE_fyp_fuel_gain_factor_from_states = 0 }
+set_variable = { RUE_fyp_production_oil_factor = 0 }
+set_variable = { RUE_fyp_industry_repair_factor = 0.1 }
+add_dynamic_modifier = { modifier = RUE_second_five_year_plan_dynamic_modifier }
+
 set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
 add_ideas = {	
