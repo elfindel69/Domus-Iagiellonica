@@ -409,7 +409,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_command_power = 25
-			add_ideas = POL_royal_officer_corps
+			add_ideas = DOI_POL_royal_officer_corps
 			set_country_flag = POL_officer_corps_loyal_to_crown
 		}
 	}
@@ -1853,7 +1853,7 @@ focus_tree = {
 				value = 1
 			}
 			add_timed_idea = {
-				idea = POL_national_defence_fund_idea
+				idea = DOI_POL_national_defence_fund_idea
 				days = 720
 			}
 		}
