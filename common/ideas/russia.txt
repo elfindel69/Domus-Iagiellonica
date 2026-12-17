@@ -633,7 +633,8 @@ ideas = {
 
 		
 
-		home_of_revolution = {
+		RUE_legacy_of_the_white_victory = {
+			picture = home_of_revolution
 			removal_cost = -1
 
 			allowed = {
@@ -641,7 +642,7 @@ ideas = {
 			}
 
 			allowed_civil_war = {
-				has_government = communism
+				OR = { has_government = monarchist has_government = neutrality }
 			}
 
 			modifier = {
@@ -2085,24 +2086,6 @@ ideas = {
 
 	country = {
 
-		comintern_influence = { #Apparently not used
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			picture = generic_communism_drift_bonus
-
-			modifier = {
-				communism_drift = 0.05
-			}
-		}
 
 		RUE_scientist_defect = {
 

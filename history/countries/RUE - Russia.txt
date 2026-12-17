@@ -244,6 +244,7 @@ set_technology = { #WARNING: Do not just remove techs from here -> It can impact
 	tech_military_police = 1
 	tech_mountaineers = 1
 	motorised_infantry = 1
+	tech_trucks = 1
 	paratroopers = 1
 	gw_artillery = 1
 	interwar_antiair = 1
@@ -416,7 +417,7 @@ add_dynamic_modifier = { modifier = RUE_soviet_airforce_dynamic_modifier_alt }
 set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
 add_ideas = {	
-	home_of_revolution
+	RUE_legacy_of_the_white_victory
 }
 
 1939.1.1 = {

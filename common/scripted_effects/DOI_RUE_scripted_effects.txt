@@ -557,3 +557,30 @@ RUE_apply_japanese_american_pact = {
 		add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
 	}
 }
+
+RUE_clear_hidden_targeted_ns_effect = {
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_ENG }
+		remove_ideas = RUE_targeted_bonus_against_ENG
+	}
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_FRA }
+		remove_ideas = RUE_targeted_bonus_against_FRA
+	}
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_GER }
+		remove_ideas = RUE_targeted_bonus_against_GER
+	}
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_ITA }
+		remove_ideas = RUE_targeted_bonus_against_ITA
+	}
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_USA }
+		remove_ideas = RUE_targeted_bonus_against_USA
+	}
+	if = {
+		limit = { has_idea = RUE_targeted_bonus_against_JAP }
+		remove_ideas = RUE_targeted_bonus_against_JAP
+	}
+}
