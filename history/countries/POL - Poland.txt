@@ -381,9 +381,9 @@ if = {
 		target = LIB
 		autonomy_state = autonomy_puppet
 	}
-}
-else = {
-	puppet = LIB
+	else = {
+		puppet = LIB
+	}
 }
 
 
