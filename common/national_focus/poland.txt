@@ -4221,7 +4221,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ally_romania
-		icon = GFX_focus_chi_mission_to_romania
+		icon = GFX_focus_invite_romania
 		prerequisite = { focus = POL_rearch_out_to_romania }
 		available = {
 			ROM = { has_government = neutrality }
@@ -4268,7 +4268,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ally_bulgaria
-		icon = GFX_focus_chi_mission_to_romania
+		icon = GFX_focus_generic_befriend_bulgaria
 		prerequisite = { focus = POL_rearch_out_to_bulgaria }
 		available = {
 			BUL = { has_government = neutrality }
@@ -4317,7 +4317,7 @@ focus_tree = {
 	}
 	focus = {
 		id = POL_integrate_ukraine
-		icon = GFX_focus_chi_mission_to_ukraine
+		icon = GFX_goal_align_to_ukraine
 		prerequisite = { focus = POL_sway_ukraine }
 		available = {
 			UKR = {exists = yes}
