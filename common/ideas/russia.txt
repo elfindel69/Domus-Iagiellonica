@@ -188,7 +188,7 @@ ideas = {
 			}
 	
 			allowed_civil_war = {
-				has_government = neutrality
+				has_government = monarchist
 			}
 	
 			picture = tur_kemalist_officers
