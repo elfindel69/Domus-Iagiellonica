@@ -3167,6 +3167,40 @@ focus_tree = {
 	}
 
 
+	focus = {
+		id = POL_10tp_cruiser_tank
+		icon = GFX_focus_POL_10tp_cruiser_tank
+		prerequisite = { focus = POL_armoured_reserve }
+		available = { date > 1938.1.1 }
+		x = 1
+		y = 1
+		relative_position_id = POL_armoured_reserve
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_10tp_design = yes
+			add_tech_bonus = { name = POL_10tp_cruiser_tank bonus = 0.75 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = POL_14tp_assault_tank
+		icon = GFX_focus_POL_14tp_assault_tank
+		prerequisite = { focus = POL_10tp_cruiser_tank }
+		available = { date > 1939.1.1 }
+		x = 0
+		y = 1
+		relative_position_id = POL_10tp_cruiser_tank
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_14tp_design = yes
+			add_tech_bonus = { name = POL_14tp_assault_tank bonus = 0.75 uses = 1 category = armor }
+		}
+	}
+
 	############################
 	##### AIRFORCE SECTION #####
 	############################
@@ -3174,10 +3208,10 @@ focus_tree = {
 
 	focus = {
 		id = POL_air_base_expansion
-		icon = GFX_goal_generic_air_production
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		icon = GFX_focus_POL_air_base_expansion
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		
-		x = 66
+		x = 68
 		y = 0
 		cost = 10
 
@@ -3199,6 +3233,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			air_experience = 10
+			add_command_power = 10
 			random_owned_controlled_state = {
 				prioritize = { 10 }
 				limit = {
@@ -3220,13 +3256,64 @@ focus_tree = {
 	}
 
 	focus = {
-		id = POL_fighter_modernisation
-		icon = GFX_goal_generic_air_fighter
+		id = POL_air_command_reorganisation
+		icon = GFX_focus_POL_air_command_reorganisation
 		prerequisite = { focus = POL_air_base_expansion }
-		
-		x = 1
+		x = 0
 		y = 1
 		relative_position_id = POL_air_base_expansion
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 20
+			add_command_power = 15
+			if = { limit = { controls_state = 10 } 10 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = POL_fighter_cas_specialisation
+		icon = GFX_focus_POL_fighter_cas_specialisation
+		prerequisite = { focus = POL_air_innovations }
+		mutually_exclusive = { focus = POL_bomber_specialisation }
+		x = -2
+		y = 1
+		relative_position_id = POL_air_innovations
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 10
+			add_command_power = 5
+		}
+	}
+
+	focus = {
+		id = POL_bomber_specialisation
+		icon = GFX_focus_POL_bomber_specialisation
+		prerequisite = { focus = POL_air_innovations }
+		mutually_exclusive = { focus = POL_fighter_cas_specialisation }
+		x = 2
+		y = 1
+		relative_position_id = POL_air_innovations
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 10
+			add_command_power = 5
+		}
+	}
+
+	focus = {
+		id = POL_fighter_modernisation
+		icon = GFX_focus_POL_fighter_modernisation
+		prerequisite = { focus = POL_fighter_cas_specialisation }
+
+		x = 0
+		y = 1
+		relative_position_id = POL_fighter_cas_specialisation
 		cost = 10
 
 		ai_will_do = {
@@ -3250,12 +3337,12 @@ focus_tree = {
 
 	focus = {
 		id = POL_air_innovations
-		icon = GFX_goal_generic_build_airforce
-		prerequisite = { focus = POL_air_base_expansion }
+		icon = GFX_focus_POL_air_innovations
+		prerequisite = { focus = POL_air_command_reorganisation }
 		
-		x = -1
+		x = 0
 		y = 1
-		relative_position_id = POL_air_base_expansion
+		relative_position_id = POL_air_command_reorganisation
 		cost = 10
 
 		ai_will_do = {
@@ -3265,6 +3352,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
+			air_experience = 10
 			add_doctrine_cost_reduction = {
 				name = POL_air_innovations
 				cost_reduction = 0.5
@@ -3277,12 +3365,12 @@ focus_tree = {
 
 	focus = {
 		id = POL_heavy_fighter_concept
-		icon = GFX_goal_generic_air_fighter2
-		prerequisite = { focus = POL_air_innovations focus = POL_fighter_modernisation }
+		icon = GFX_focus_POL_heavy_fighter_concept
+		prerequisite = { focus = POL_fighter_modernisation }
 		
 		x = 1
 		y = 1
-		relative_position_id = POL_air_innovations
+		relative_position_id = POL_fighter_modernisation
 		cost = 10
 
 		ai_will_do = {
@@ -3304,12 +3392,12 @@ focus_tree = {
 
 	focus = {
 		id = POL_naval_bomber_experiments
-		icon = GFX_goal_generic_air_naval_bomber
-		prerequisite = { focus = POL_air_innovations }
+		icon = GFX_focus_POL_naval_bomber_experiments
+		prerequisite = { focus = POL_bomber_specialisation }
 		
-		x = -1
+		x = 2
 		y = 1
-		relative_position_id = POL_air_innovations
+		relative_position_id = POL_bomber_specialisation
 		cost = 10
 
 		ai_will_do = {
@@ -3331,13 +3419,12 @@ focus_tree = {
 
 	focus = {
 		id = POL_medium_bomber_focus
-		icon = GFX_goal_generic_occupy_start_war
-		prerequisite = { focus = POL_heavy_fighter_concept focus = POL_air_innovations }
-		mutually_exclusive = { focus = POL_light_bomber_focus }
+		icon = GFX_focus_POL_medium_bomber_focus
+		prerequisite = { focus = POL_bomber_specialisation }
 		
 		x = -1
 		y = 1
-		relative_position_id = POL_heavy_fighter_concept
+		relative_position_id = POL_bomber_specialisation
 		cost = 10
 
 		ai_will_do = {
@@ -3359,13 +3446,12 @@ focus_tree = {
 
 	focus = {
 		id = POL_light_bomber_focus
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = POL_heavy_fighter_concept focus = POL_fighter_modernisation }
-		mutually_exclusive = { focus = POL_medium_bomber_focus }
+		icon = GFX_focus_POL_light_bomber_focus
+		prerequisite = { focus = POL_fighter_modernisation }
 		
-		x = 1
+		x = -1
 		y = 1
-		relative_position_id = POL_heavy_fighter_concept
+		relative_position_id = POL_fighter_modernisation
 		cost = 10
 
 		ai_will_do = {
@@ -3386,13 +3472,112 @@ focus_tree = {
 	}
 
 	focus = {
-		id = POL_air_modernisations_programme
-		icon = GFX_goal_generic_air_doctrine
-		prerequisite = { focus = POL_light_bomber_focus focus = POL_medium_bomber_focus }
-		
-		x = -1
+		id = POL_heavy_bomber_focus
+		icon = GFX_focus_POL_heavy_bomber_focus
+		prerequisite = { focus = POL_bomber_specialisation }
+		x = 1
+		y = 1
+		relative_position_id = POL_bomber_specialisation
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_heavy_bomber_focus bonus = 0.75 uses = 1 category = cat_strategic_bomber }
+			air_experience = 10
+		}
+	}
+
+	focus = {
+		id = POL_pzl_p50_jastrzab
+		icon = GFX_focus_POL_pzl_p50_jastrzab
+		prerequisite = { focus = POL_heavy_fighter_concept }
+		available = { date > 1938.1.1 }
+		x = 0
+		y = 1
+		relative_position_id = POL_heavy_fighter_concept
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_p50_design = yes
+			add_tech_bonus = { name = POL_pzl_p50_jastrzab bonus = 0.75 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = POL_pzl_p46_sum
+		icon = GFX_focus_POL_pzl_p46_sum
+		prerequisite = { focus = POL_light_bomber_focus }
+		available = { date > 1938.1.1 }
+		x = 0
 		y = 1
 		relative_position_id = POL_light_bomber_focus
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_p46_design = yes
+			add_tech_bonus = { name = POL_pzl_p46_sum bonus = 0.75 uses = 1 category = cas_bomber }
+		}
+	}
+
+	focus = {
+		id = POL_pzl_p37_los
+		icon = GFX_focus_POL_pzl_p37_los
+		prerequisite = { focus = POL_medium_bomber_focus }
+		x = 0
+		y = 1
+		relative_position_id = POL_medium_bomber_focus
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_p37_design = yes
+			add_tech_bonus = { name = POL_pzl_p37_los bonus = 0.75 uses = 1 category = tactical_bomber }
+		}
+	}
+
+	focus = {
+		id = POL_pzl_p49_mis
+		icon = GFX_focus_POL_pzl_p49_mis
+		prerequisite = { focus = POL_heavy_bomber_focus }
+		available = { date > 1939.1.1 }
+		x = 0
+		y = 1
+		relative_position_id = POL_heavy_bomber_focus
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_p49_design = yes
+			add_tech_bonus = { name = POL_pzl_p49_mis bonus = 0.75 uses = 1 category = cat_strategic_bomber }
+		}
+	}
+
+	focus = {
+		id = POL_lew_morski_naval_bomber
+		icon = GFX_focus_POL_lew_morski_naval_bomber
+		prerequisite = { focus = POL_naval_bomber_experiments }
+		x = 0
+		y = 1
+		relative_position_id = POL_naval_bomber_experiments
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			POL_register_lew_morski_design = yes
+			add_tech_bonus = { name = POL_lew_morski_naval_bomber bonus = 0.75 uses = 1 category = naval_bomber }
+		}
+	}
+
+	focus = {
+		id = POL_air_modernisations_programme
+		icon = GFX_focus_POL_air_modernisations_programme
+		prerequisite = { focus = POL_pzl_p46_sum focus = POL_pzl_p49_mis }
+
+		x = 0
+		y = 5
+		relative_position_id = POL_air_innovations
 		cost = 10
 
 		ai_will_do = {
@@ -3408,37 +3593,11 @@ focus_tree = {
 				uses = 1
 				category = air_doctrine
 			}
-			
+
 		}
 	}
 
-	focus = {
-		id = POL_rocket_development
-		icon = GFX_focus_rocketry
-		prerequisite = { focus = POL_air_modernisations_programme }
-		
-		x = 0
-		y = 1
-		relative_position_id = POL_air_modernisations_programme
-		cost = 10
 
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = {
-				name = POL_rocket_development
-				bonus = 1.0
-				uses = 2
-				category = jet_technology
-				category = rocketry
-			}
-			#2x50% research to Rockets and Jet Engine Research
-		}
-	}
 	####################
 	### NAVY SECTION ###
 	####################

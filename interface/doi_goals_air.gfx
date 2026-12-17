@@ -1,0 +1,79 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_focus_POL_air_base_expansion
+		texturefile = "gfx/interface/goals/GFX_focus_POL_air_base_expansion.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_air_command_reorganisation
+		texturefile = "gfx/interface/goals/GFX_focus_POL_air_command_reorganisation.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_air_innovations
+		texturefile = "gfx/interface/goals/GFX_focus_POL_air_innovations.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_fighter_cas_specialisation
+		texturefile = "gfx/interface/goals/GFX_focus_POL_fighter_cas_specialisation.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_bomber_specialisation
+		texturefile = "gfx/interface/goals/GFX_focus_POL_bomber_specialisation.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_fighter_modernisation
+		texturefile = "gfx/interface/goals/GFX_focus_POL_fighter_modernisation.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_light_bomber_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_light_bomber_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_heavy_fighter_concept
+		texturefile = "gfx/interface/goals/GFX_focus_POL_heavy_fighter_concept.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_medium_bomber_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_medium_bomber_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_heavy_bomber_focus
+		texturefile = "gfx/interface/goals/GFX_focus_POL_heavy_bomber_focus.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_naval_bomber_experiments
+		texturefile = "gfx/interface/goals/GFX_focus_POL_naval_bomber_experiments.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_pzl_p50_jastrzab
+		texturefile = "gfx/interface/goals/GFX_focus_POL_pzl_p50_jastrzab.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_pzl_p46_sum
+		texturefile = "gfx/interface/goals/GFX_focus_POL_pzl_p46_sum.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_pzl_p37_los
+		texturefile = "gfx/interface/goals/GFX_focus_POL_pzl_p37_los.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_pzl_p49_mis
+		texturefile = "gfx/interface/goals/GFX_focus_POL_pzl_p49_mis.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_lew_morski_naval_bomber
+		texturefile = "gfx/interface/goals/GFX_focus_POL_lew_morski_naval_bomber.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_air_modernisations_programme
+		texturefile = "gfx/interface/goals/GFX_focus_POL_air_modernisations_programme.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_POL_10tp_cruiser_tank
+		texturefile = "gfx/interface/goals/GFX_focus_POL_10tp_cruiser_tank.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_14tp_assault_tank
+		texturefile = "gfx/interface/goals/GFX_focus_POL_14tp_assault_tank.dds"
+	}
+}
