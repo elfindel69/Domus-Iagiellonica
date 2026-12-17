@@ -10,6 +10,22 @@ characters = {
    #       #    #  #    #  #  # #    #    #####     #        #       #       ######  #    #  #       #####        # 
    #    #  #    #  #    #  #   ##    #    #   #     #        #       #       #    #  #    #  #       #   #   #    # 
 	####    ####    ####   #    #    #    #    #    #        ######  ######  #    #  #####   ######  #    #   ####  
+	RUE_pyotr_wrangel = {
+		name = "Pyotr Wrangel"
+		portraits = {
+			civilian = { large = "gfx/leaders/RUE/Portrait_Soviet_Generic_1.dds" }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { DOI_RUE_hero_of_the_white_victory }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		allowed_civil_war = {
+			OR = { has_government = neutrality has_government = monarchist }
+		}
+	}
+
 	RUE_tsar_michail_II = {
 		name =  "Michail II Romanov"
 		portraits = { 
