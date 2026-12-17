@@ -2814,7 +2814,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_modernising_the_cavalry
-		icon = GFX_goal_generic_cavalry
+		icon = GFX_focus_POL_modernising_the_cavalry
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_attract_foreign_motors }
 		
@@ -2841,7 +2841,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_attract_foreign_motors
-		icon = GFX_goal_generic_cavalry
+		icon = GFX_focus_POL_attract_foreign_motors
 		prerequisite = { focus = POL_armoured_reserve }
 		mutually_exclusive = { focus = POL_modernising_the_cavalry }
 		
@@ -2869,7 +2869,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_study_foreign_tanks
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_POL_study_foreign_tanks
 		prerequisite = { focus = POL_modernising_the_cavalry focus = POL_attract_foreign_motors }
 
 		x = 1
@@ -2896,7 +2896,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_cruiser_tank_experiments
-		icon = GFX_goal_generic_army_tanks
+		icon = GFX_focus_POL_cruiser_tank_experiments
 		prerequisite = { focus = POL_study_foreign_tanks }
 
 		x = 0
@@ -2923,7 +2923,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_artillery_modernisation
-		icon = GFX_goal_generic_army_artillery
+		icon = GFX_focus_POL_artillery_modernisation
 		prerequisite = { focus = POL_mass_the_artillery }
 		
 		x = -1
@@ -2950,8 +2950,8 @@ focus_tree = {
 
 	focus = {
 		id = POL_anti_tank_guns
-		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = POL_mass_the_artillery focus = POL_hold_the_river_lines}
+		icon = GFX_focus_POL_anti_tank_guns
+		prerequisite = { focus = POL_mass_the_artillery focus = POL_hold_the_river_lines }
 		x = 3
 		y = 1
 		relative_position_id = POL_mass_the_artillery
@@ -2976,7 +2976,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_anti_blitz_vehicles
-		icon = GFX_goal_generic_army_artillery2
+		icon = GFX_focus_POL_anti_blitz_vehicles
 		prerequisite = { focus = POL_anti_tank_guns }
 		
 		x = 0
@@ -2997,7 +2997,7 @@ focus_tree = {
 
 	focus = {
 		id = POL_adaptive_designs
-		icon = GFX_goal_generic_production2
+		icon = GFX_focus_POL_adaptive_designs
 		prerequisite = { focus = POL_attract_foreign_motors }
 		
 		x = 1

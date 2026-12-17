@@ -63,4 +63,36 @@ spriteTypes = {
 		name = GFX_focus_POL_rapid_response_logistics
 		texturefile = "gfx/interface/goals/GFX_focus_POL_rapid_response_logistics.dds"
 	}
+	spriteType = {
+		name = GFX_focus_POL_artillery_modernisation
+		texturefile = "gfx/interface/goals/GFX_focus_POL_artillery_modernisation.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_anti_tank_guns
+		texturefile = "gfx/interface/goals/GFX_focus_POL_anti_tank_guns.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_anti_blitz_vehicles
+		texturefile = "gfx/interface/goals/GFX_focus_POL_anti_blitz_vehicles.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_modernising_the_cavalry
+		texturefile = "gfx/interface/goals/GFX_focus_POL_modernising_the_cavalry.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_attract_foreign_motors
+		texturefile = "gfx/interface/goals/GFX_focus_POL_attract_foreign_motors.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_study_foreign_tanks
+		texturefile = "gfx/interface/goals/GFX_focus_POL_study_foreign_tanks.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_adaptive_designs
+		texturefile = "gfx/interface/goals/GFX_focus_POL_adaptive_designs.dds"
+	}
+	spriteType = {
+		name = GFX_focus_POL_cruiser_tank_experiments
+		texturefile = "gfx/interface/goals/GFX_focus_POL_cruiser_tank_experiments.dds"
+	}
 }
