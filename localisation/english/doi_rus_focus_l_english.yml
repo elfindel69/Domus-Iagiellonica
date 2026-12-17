@@ -754,3 +754,5 @@
 
  GER_soviet_treaty_research_nsb_tt:0 "\n\nFinishing research into §YBasic Medium Tank Chassis§! will allow us to capitalize on this treaty and utilize two new tank designs:\n"
  DOI_RUE_kerensky_advisor:0 "Alexander Kerensky"
+ RUE_rebuilding_our_economy:0 "Rebuild the Economy"
+ RUE_rebuilding_our_economy_desc:0 "Expand civilian industrial capacity and continue the reconstruction of Russia."
