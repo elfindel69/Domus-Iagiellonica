@@ -6159,7 +6159,8 @@ country_event = {
 		trigger = {
 			country_exists = USA
 			has_non_aggression_pact_with = FROM
-			NOT = { has_war_with = FROM is_in_faction_with = USA }
+			NOT = { has_war_with = FROM }
+			NOT = { is_in_faction_with = USA }
 			FROM = { NOT = { is_in_faction_with = USA } }
 		}
 		ai_chance = {
