@@ -5963,3 +5963,36 @@ country_event = {
 		}		
 	}
 }
+
+
+# SOV wants to fortify our border with JAP - Event for MON
+country_event = {
+	id = NSB_soviet_foreign_politics_events.12
+	title = NSB_soviet_foreign_politics_events.12.t
+	desc = NSB_soviet_foreign_politics_events.12.desc
+	picture = GFX_report_event_SOV_mongolia_fortify_border
+
+	is_triggered_only = yes
+			
+	option = { #Ok
+		name = NSB_soviet_foreign_politics_events.12.a
+
+		ai_chance = { base = 1 }
+	
+		RUE_fortify_mongolian_border_effect = yes
+	}
+
+	option = { #Refuse
+		name = NSB_soviet_foreign_politics_events.12.b
+		
+		ai_chance = { base = 0 }
+		
+		FROM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = RUE_refused_to_follow_our_guidelines
+			}
+		}
+		FROM = { country_event = { id = NSB_soviet_foreign_politics_events.13 hours = 8 random_hours = 4 } }
+	}
+}
