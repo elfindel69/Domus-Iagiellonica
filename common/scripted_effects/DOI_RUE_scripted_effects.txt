@@ -544,6 +544,7 @@ RUE_apply_japanese_american_pact = {
 	638 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Guam
 
 	#Relations stuff
+	RUE = { add_opinion_modifier = { target = JAP modifier = RUE_soviet_japanese_pact_against_usa } }
 	JAP = {
 		add_opinion_modifier = { target = RUE modifier = RUE_soviet_japanese_pact_against_usa }
 	}
