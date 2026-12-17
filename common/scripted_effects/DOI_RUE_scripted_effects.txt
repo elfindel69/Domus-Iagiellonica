@@ -485,3 +485,74 @@ RUE_apply_german_trade_agreement = {
 		}
 	}
 }
+
+RUE_apply_japanese_american_pact = {
+	#War
+	if = {
+		limit = {
+			JAP = {	has_war_with = USA }
+			NOT = { RUE = { has_war_with = USA } }
+		}
+		RUE = { add_to_war = { targeted_alliance = JAP enemy = USA hostility_reason = asked_to_join } }
+	}
+	else_if = {
+		limit = {
+			RUE = { has_war_with = USA }
+			NOT = { JAP = {	has_war_with = USA } }
+		}
+		JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
+	}
+	else_if = {
+		limit = {
+			NOT = { RUE = { has_war_with = USA } }
+			NOT = { JAP = {	has_war_with = USA } }
+		}
+		RUE = {
+			declare_war_on = {
+				target = USA
+				type = annex_everything
+			}
+		}
+		JAP = { add_to_war = { targeted_alliance = RUE enemy = USA hostility_reason = asked_to_join } }
+	}
+
+	#Diplo stuff
+	JAP = {
+		if = {
+			limit = {
+				NOT = {
+					has_non_aggression_pact_with = RUE
+				}
+			}
+			diplomatic_relation = {
+				country = RUE
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+	}
+
+	#Claims
+	463 = { if = { limit = { is_owned_by = USA } add_claim_by = RUE } } #Alaska
+	650 = { if = { limit = { is_owned_by = USA } add_claim_by = RUE } } #Atu Island
+	632 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Wake Island
+	631 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Midway Island
+	629 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Hawaii
+	630 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Johnston Atoll
+	727 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Line Islands
+	642 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Phoenix Island
+	638 = { if = { limit = { is_owned_by = USA } add_claim_by = JAP } } #Guam
+
+	#Relations stuff
+	JAP = {
+		add_opinion_modifier = { target = RUE modifier = RUE_soviet_japanese_pact_against_usa }
+	}
+
+	#Targeted NS
+	RUE = {
+		add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
+	}
+	JAP = {
+		add_timed_idea = { idea = RUE_soviet_japanese_anti_usa_pact days = 365 }
+	}
+}
