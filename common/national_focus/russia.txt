@@ -6669,7 +6669,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			add_ideas = { POL_royal_officer_corps }
+			add_ideas = { RUE_royal_officer_corps }
 			army_experience = 50
 		}
 	}
@@ -7296,7 +7296,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_timed_idea = {
-				idea = POL_authoritarianism_focus
+				idea = RUE_authoritarianism_focus
 				days = 720
 			}
 			#Reduction in Democratic Support
