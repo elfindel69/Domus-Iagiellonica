@@ -1,0 +1,33 @@
+leader_traits = {
+	DOI_RUE_revolutionary_vanguard = {
+		random = no
+		political_power_factor = 0.05
+		war_support_factor = 0.05
+	}
+	DOI_RUE_socialist_science = {
+		random = no
+		research_speed_factor = 0.03
+	}
+	DOI_RUE_economic_reformer = {
+		random = no
+		production_factory_efficiency_gain_factor = 0.05
+	}
+	DOI_RUE_collective_leadership = {
+		random = no
+		stability_factor = 0.05
+	}
+	DOI_RUE_defender_of_revolution = {
+		random = no
+		army_org_factor = 0.05
+		war_support_factor = 0.05
+	}
+	DOI_RUE_architect_of_socialism = {
+		random = no
+		production_speed_industrial_complex_factor = 0.05
+	}
+	DOI_RUE_socialist_union = {
+		random = no
+		stability_factor = 0.05
+		political_power_factor = 0.05
+	}
+}
