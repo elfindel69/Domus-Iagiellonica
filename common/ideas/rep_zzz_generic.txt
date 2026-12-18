@@ -198,7 +198,9 @@ ideas = {
 		
 		
 	
-		neutrality_idea = {
+		doi_neutrality_idea = {
+			name = neutrality_idea
+			picture = neutrality_idea
 			
 			
 			allowed = {
