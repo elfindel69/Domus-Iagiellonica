@@ -1,5 +1,5 @@
 characters={
-	IRQ_ghazi_i={
+	doi_IRQ_ghazi_i={
 		name="Ghazi I"
 		portraits={
 			civilian={
