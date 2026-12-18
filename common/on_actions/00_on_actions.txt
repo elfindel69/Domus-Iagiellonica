@@ -1857,7 +1857,7 @@ on_actions = {
 					trait = sick
 					days = 30
 				}
-				unit_leader_event = { id = generic.17 }
+				unit_leader_event = { id = doi_unit_leader.1 }
 			}
 		}
 	}
@@ -1878,7 +1878,7 @@ on_actions = {
 					trait = wounded
 					days = 90
 				}
-				unit_leader_event = { id = generic.18 }
+				unit_leader_event = { id = doi_unit_leader.2 }
 			}
 		}
 	}
@@ -1899,7 +1899,7 @@ on_actions = {
 					trait = wounded
 					days = 90
 				}
-				unit_leader_event = { id = generic.18 }
+				unit_leader_event = { id = doi_unit_leader.2 }
 			}
 		}
 	}

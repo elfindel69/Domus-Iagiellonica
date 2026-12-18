@@ -1,0 +1,25 @@
+# DOI notifications for the temporary traits applied by the army-leader on-actions.
+# These events do not apply the traits again or alter their duration.
+add_namespace = doi_unit_leader
+
+unit_leader_event = {
+	id = doi_unit_leader.1
+	title = doi_unit_leader.1.t
+	desc = doi_unit_leader.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = doi_unit_leader.1.a
+	}
+}
+
+unit_leader_event = {
+	id = doi_unit_leader.2
+	title = doi_unit_leader.2.t
+	desc = doi_unit_leader.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = doi_unit_leader.2.a
+	}
+}
