@@ -1,5 +1,5 @@
 characters={
-	RAJ_lord_linlithgow={
+	doi_RAJ_lord_linlithgow={
 		name=RAJ_lord_linlithgow
 		portraits={
 			civilian={
