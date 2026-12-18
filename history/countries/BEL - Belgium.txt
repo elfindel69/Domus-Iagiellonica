@@ -448,7 +448,30 @@ IF = {
 }
 
 
+if = {
+	limit = {
+		has_dlc = "Gotterdammerung"
+	}
+	add_ideas = {
+		BEL_scars_of_ww1_ns_fake
+		BEL_corruption_ns_fake
+	}
+}
+
+
 1939.1.1 = {
+
+	if = {
+		limit = {
+			has_dlc = "Gotterdammerung"
+		}
+		remove_ideas = {
+			BEL_scars_of_ww1_ns_fake
+			BEL_corruption_ns_fake
+		}
+		add_ideas = BEL_corruption_ns_fake_2
+	}
+
 	add_ideas = {
 		limited_conscription
 	}
@@ -616,16 +639,15 @@ set_grand_doctrine = new_strategic_destruction
 
 set_politics = {
 	ruling_party = democratic
-	last_election = "1932.11.27"
+	last_election = "1936.1.1" #Was 1932.11.27 but changed to allow for Government Resigns focus to simulate this election.
 	election_frequency = 48
 	elections_allowed = yes
 }
 
 set_popularities = {
-	democratic = 80
+	democratic = 83
 	fascism = 11
 	communism = 6
-	monarchist = 3
 }
 
 1939.1.1 = {
@@ -644,7 +666,6 @@ set_popularities = {
 
 set_convoys = 80
 set_stability = 0.75
-
 
 IF = {
 	limit = { 
@@ -668,3 +689,4 @@ IF = {
 		BEL_chasseurs_ardennais_ns_ncns
 	}
 }
+

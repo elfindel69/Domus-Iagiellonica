@@ -1,6 +1,3 @@
-# DOI compatibility definitions for inherited Congo/Belgium DLC scripts.
-# DOI country history declares its starting leaders before registering the DLC roster.
-# Recruitment is gated by Gotterdammerung; political paths require a separate review.
 characters = {
 
 
