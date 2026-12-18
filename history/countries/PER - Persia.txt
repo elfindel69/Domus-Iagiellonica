@@ -134,6 +134,9 @@ set_variable = { PER_technological_modifier_production_cost_land_facility_factor
 set_variable = { PER_technological_modifier_production_cost_naval_facility_factor = 0 }
 set_variable = { PER_technological_modifier_production_cost_nuclear_facility_factor = 0 }
 
+# Recruit DOI's Shah before the DLC character roster.
+recruit_character = doi_PER_reza_shah_pahlavi
+
 IF = {
 	limit = {
 		has_dlc = "Graveyard of Empires"
@@ -198,7 +201,6 @@ IF = {
 				has_dlc = "Graveyard of Empires"
 			}
 		}
-		recruit_character = PER_reza_shah_pahlavi
 		recruit_character = PER_soleyman_mirza_eskandari
 		recruit_character = PER_hasan_arfa
 		recruit_character = PER_dalir_pesyan
