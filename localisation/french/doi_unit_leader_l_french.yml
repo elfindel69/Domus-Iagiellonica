@@ -1,0 +1,7 @@
+﻿l_french:
+ doi_unit_leader.1.t:0 "Un commandant est tombé malade"
+ doi_unit_leader.1.d:0 "Un de nos commandants est tombé malade au cours des opérations. Son efficacité au commandement sera réduite jusqu'à son rétablissement, prévu dans une trentaine de jours."
+ doi_unit_leader.1.a:0 "Souhaitons-lui un prompt rétablissement."
+ doi_unit_leader.2.t:0 "Un commandant a été blessé"
+ doi_unit_leader.2.d:0 "Un de nos commandants a été blessé au combat. Son efficacité au commandement sera réduite pendant sa convalescence, estimée à quatre-vingt-dix jours."
+ doi_unit_leader.2.a:0 "Veillons à ce qu'il reçoive les soins nécessaires."
