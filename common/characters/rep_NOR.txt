@@ -1,5 +1,5 @@
 characters={
-	NOR_king_haakon_vii={ # King 
+	doi_NOR_king_haakon_vii={ # King 
 		name=NOR_king_haakon_vii
 		portraits={
 			civilian={
@@ -41,7 +41,7 @@ characters={
 
 	}	
 
-	NOR_prince_olav={ # Prince
+	doi_NOR_prince_olav={ # Prince
 		name=NOR_prince_olav
 		portraits={
 			civilian={

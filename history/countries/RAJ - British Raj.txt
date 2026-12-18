@@ -36,7 +36,12 @@ set_technology = {
 	fuel_refining = 1
 }
 
-recruit_character = RAJ_lord_linlithgow
+# DOI governor first; retain the canonical GoE character for inherited event scopes.
+recruit_character = doi_RAJ_lord_linlithgow
+IF = {
+	limit = { has_dlc = "Graveyard of Empires" }
+	recruit_character = RAJ_lord_linlithgow
+}
 recruit_character = RAJ_v_d_savarkar
 recruit_character = RAJ_p_krishna_pillai
 recruit_character = RAJ_b_p_sitaramayya

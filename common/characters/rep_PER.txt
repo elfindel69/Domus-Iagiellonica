@@ -1,5 +1,5 @@
 characters={
-	PER_reza_shah_pahlavi={
+	doi_PER_reza_shah_pahlavi={
 		name="Reza Shah Pahlavi"
 		portraits={
 			civilian={
