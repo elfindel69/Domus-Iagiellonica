@@ -33,6 +33,9 @@ if = {
 	set_technology = { camelry = 1 }
 }
 
+##### RECRUIT DOI LEADER FIRST #####
+recruit_character = doi_IRQ_ghazi_i
+
 ##### RECRUIT VANILLA CHARACTERS #####
 IF = {
 	limit = {
@@ -47,7 +50,6 @@ IF = {
 			has_dlc = "Graveyard of Empires"
 		}
 	}
-	recruit_character = IRQ_ghazi_i
 	recruit_character = IRQ_yasin_al_hashimi
 }
 recruit_character = IRQ_rashid_ali_algaylani
@@ -303,6 +305,7 @@ IF = {
 			IRQ_ghazi_i
 		}
 		retire_character = IRQ_ghazi_i
+		retire_character = doi_IRQ_ghazi_i
 		retire_character = IRQ_bakr_sidqi
 		add_ideas = IRQ_regent_idea
 	}
@@ -397,6 +400,6 @@ set_popularities = {
 		}		
 		recruit_character = IRQ_faisal_ii
 		promote_character = IRQ_faisal_ii
-		retire_character = IRQ_ghazi_i
+		retire_character = doi_IRQ_ghazi_i
 	}
 }
