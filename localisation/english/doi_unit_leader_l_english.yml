@@ -1,0 +1,7 @@
+﻿l_english:
+ doi_unit_leader.1.t:0 "Commander Taken Ill"
+ doi_unit_leader.1.d:0 "One of our field commanders has fallen ill during operations. Their command effectiveness will be impaired until they recover. The illness is expected to last for thirty days."
+ doi_unit_leader.1.a:0 "We wish them a swift recovery."
+ doi_unit_leader.2.t:0 "Commander Wounded"
+ doi_unit_leader.2.d:0 "A field commander has sustained injuries in combat. Their command effectiveness will be impaired during the expected ninety-day recovery period."
+ doi_unit_leader.2.a:0 "Ensure they receive proper care."
