@@ -20,6 +20,10 @@ if = {
 		}
 	}
 }
+# DOI royal roster is recruited before the vanilla leaders.
+recruit_character = doi_NOR_king_haakon_vii
+recruit_character = doi_NOR_prince_olav
+
 #Country Leaders 
 recruit_character = NOR_johan_nygaardsvold
 recruit_character = NOR_vidkun_quisling
@@ -58,6 +62,7 @@ if = {
 	recruit_character = NOR_martin_tranmael
 	recruit_character = NOR_johan_h_andresen
 	recruit_character = NOR_olav_scheflo
+	# Preserve the canonical AAT civil-war and event character scopes.
 	recruit_character = NOR_king_haakon_vii
 	recruit_character = NOR_prince_olav
 	recruit_character = NOR_josef_terboven
