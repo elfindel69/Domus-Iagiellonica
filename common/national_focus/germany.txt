@@ -5165,8 +5165,8 @@ focus_tree = {
 				}
 				country_event = { id = generic.1 }
 				if = {
-					limit = { has_idea = neutrality_idea }
-					remove_ideas = neutrality_idea
+					limit = { has_idea = doi_neutrality_idea }
+					remove_ideas = doi_neutrality_idea
 				}
 			}
 		}
@@ -7676,9 +7676,9 @@ focus_tree = {
 			every_country = {
 				limit = {
 					has_idea = GER_the_great_red_menace
-					has_idea = neutrality_idea
+					has_idea = doi_neutrality_idea
 				}
-				remove_ideas = neutrality_idea
+				remove_ideas = doi_neutrality_idea
 			}
 			RUE = { country_event = { id = wtt_germany.20 days = 1 } }
 			hidden_effect = {

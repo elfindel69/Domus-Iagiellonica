@@ -52,7 +52,7 @@ if = {
 	}
 	add_ideas = { 
 		en_svensk_tiger 
-		neutrality_idea
+		doi_neutrality_idea
 	}
 	set_stability = 0.9
 	set_war_support = 0.1
@@ -665,7 +665,7 @@ if = {
 		has_dlc = "Arms Against Tyranny"
 	}
 
-	add_ideas = neutrality_idea
+	add_ideas = doi_neutrality_idea
 	set_variable = { hungershield_stability_threshold_1 = 0.68 } 
 	set_variable = { hungershield_stability_risk_1 = 0.12 }  #monthly risk if under _1 stability threshold 0.12
 	set_variable = { hungershield_stability_threshold_2 = 0.3 } 

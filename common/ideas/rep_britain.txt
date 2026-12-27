@@ -4,7 +4,7 @@ ideas = {
 	
 		
 		
-		ENG_the_kings_party_idea = {
+		doi_ENG_the_kings_party_idea = {
 
 			name = ENG_the_kings_party
 

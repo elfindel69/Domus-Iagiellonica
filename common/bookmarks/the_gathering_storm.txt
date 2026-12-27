@@ -304,7 +304,7 @@ bookmarks = {
 			ideology = neutrality
 			ideas = {
 				ROM_king_carol_ii_hedonist
-				neutrality_idea
+				doi_neutrality_idea
 			}
 			focuses = {
 				ROM_balkans_dominance

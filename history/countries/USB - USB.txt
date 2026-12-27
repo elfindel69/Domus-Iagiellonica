@@ -198,7 +198,7 @@ add_ideas = {
 	limited_conscription
 	free_trade
 	home_of_the_free
-	neutrality_idea
+	doi_neutrality_idea
 }
 
 1939.1.1 = {

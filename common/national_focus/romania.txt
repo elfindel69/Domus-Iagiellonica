@@ -1848,7 +1848,7 @@
 				ideology = monarchist
 				popularity = 0.45
 			}
-			remove_ideas = neutrality_idea
+			remove_ideas = doi_neutrality_idea
 		}
 	}
 
